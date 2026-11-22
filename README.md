@@ -1,36 +1,44 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# AI Banking Institute Learning Hub
 
-## Getting Started
+A learning hub that teaches banking professionals to use AI in daily work. Short lessons pair video with an AI practice coach, and each one ends with a tool the learner keeps.
 
-First, run the development server:
+The plan lives in `.dev/`: the product spec (`PROJECT.md`), 19 build packages (`packages/`), decisions, standards and status. The approved screen designs are on the design canvas titled "AI Banking Institute — Learning Hub Concept".
+
+## Run it
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+npm install
+npm run dev        # http://localhost:3000
+npm run test       # unit tests
+npm run build      # production build
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+No environment variables are needed. The app runs in demo mode.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## What works today (demo mode)
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+- Every approved screen as a real route, built from shared components and typed content files.
+- Home with task search, role filter and playbook email form; course pages; search; source register.
+- One complete lesson (`/learn/ai-foundations-for-bankers/summarize-and-verify`) with all three stages: watch, practice with the paged sample document, and takeaway with the time-saved calculator.
+- Learner hub, tool page with copy-the-prompt, and certificate page.
+- Content validation: a lesson that points at a missing tool or register entry fails the build.
 
-## Learn More
+## What is not connected
 
-To learn more about Next.js, take a look at the following resources:
+| Area | State | Package |
+|---|---|---|
+| Accounts and sign-in | None. Signed-in screens show a fixed sample learner from `src/lib/demo.ts`. | BP-04 |
+| Payments | None. "Continue to payment" goes straight to the welcome screen. | BP-07 |
+| Video | A poster stands in for the player. No video is recorded. | BP-08, BP-14 |
+| AI coach | Scoring is a keyword check in `src/lib/coach-demo.ts`, not AI. It answers only the three suggested questions. | BP-10 |
+| Email | The playbook form validates the address and sends nothing. | BP-06 |
+| Downloads | Tool and certificate files are not generated. | BP-11, BP-12 |
+| Lessons | 1 of 14 lessons has content. The others show a "not written yet" state. | BP-14 |
+| Regulatory register | Four seed entries from secondary reporting, none yet checked against agency documents. | BP-13 |
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## Where things are
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+- `src/content/` courses, lessons, tools, playbooks, register entries, and their schemas
+- `src/components/` shared components; `src/components/lesson/` the lesson flow
+- `src/lib/` content loaders, search, time-saved calculation, demo learner state
+- `src/app/` routes
