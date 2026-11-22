@@ -69,3 +69,10 @@ It is [PRICE], paid once.
 - Send from a named person at a monitored address.
 - Every email needs your postal address and an unsubscribe link; MailerLite adds both.
 - Do not add claims about time saved by other learners unless you have real figures.
+
+## MailerLite setup (created November 21, 2026)
+
+- Group: "Learning Hub · Playbook Leads", ID `204821635030582701`. The playbook form (BP-06) should add leads to this group.
+- Automation: "Learning Hub — Playbooks to Foundations (draft)", ID `204821645617006155`. Emails 2 to 5 with delays of 2, 3, 4 and 5 days. It is switched off.
+- Before switching it on: replace the four bracketed links and [PRICE], confirm the sender address, and send yourself a test.
+- The account also has older AiBI automations that are still active. They use different groups and were not changed.
