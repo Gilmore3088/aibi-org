@@ -34,7 +34,7 @@ export function DocumentViewer({ sample }: { sample: Sample }) {
           <div className="flex flex-col gap-[18px] rounded-md bg-white px-5 py-7 shadow-[0_8px_24px_rgb(25_27_23/0.10)] sm:px-9 sm:py-8">
             <div className="flex justify-between gap-3 text-xs text-mute"><span>{page.section}</span><span>p. {page.n}</span></div>
             <div className="text-xl font-bold tracking-[-0.015em]">{page.heading}</div>
-            <div className="overflow-x-auto">
+            <div role="region" aria-label="Page table" tabIndex={0} className="overflow-x-auto">
               <table className="w-full border-collapse text-sm">
                 <thead>
                   <tr>{page.head.map((h, i) => <th key={i} scope="col" className={`border-b border-line px-3 py-2.5 text-xs font-semibold uppercase tracking-[0.04em] text-mute ${i === 0 ? "text-left" : "text-right"}`}>{h}</th>)}</tr>

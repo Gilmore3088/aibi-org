@@ -1,4 +1,5 @@
 import type { Course, Lesson, LessonBody } from "./schema";
+import { draftLetter, explainYourUse, firstDraft, notesToActions, rewriteProcedure, safeInputs, spreadsheetSafely, verifyAnswer, workflowLibrary } from "./lessons";
 
 type LessonInput = Omit<Lesson, "free" | "body"> & { free?: boolean; body?: LessonBody };
 type CourseInput = Omit<Course, "lessons"> & { lessons: LessonInput[] };
@@ -39,6 +40,8 @@ const creditBrief: LessonBody = {
     instruction: "Write the request you would give an approved AI tool for this package.",
     example:
       "Summarize the attached de-identified package for a credit analyst. Include purpose, repayment sources, and key ratios.",
+    model:
+      "Summarize the attached de-identified package for a credit analyst. Include purpose, repayment sources and key ratios, with the page number beside every figure. Mark anything you could not find.",
     rubric: [
       {
         id: "deidentified",
@@ -120,7 +123,7 @@ const creditBrief: LessonBody = {
       a: "The method is the same: remove identifiers, ask for a fixed structure, and require page references. This lesson's template is built for a commercial package, so you would change the ratios and sections.",
     },
   ],
-  sources: ["mrm-2026", "tprm-2023"],
+  sources: ["tprm-2023"],
 };
 
 const foundations: CourseInput = {
@@ -136,16 +139,16 @@ const foundations: CourseInput = {
   status: "available",
   roles: ["all"],
   lessons: [
-    { slug: "safe-inputs", title: "Decide what is safe to put into an AI tool", minutes: 9, module: "Start safely", cover: "Safe inputs", tool: "safe-inputs-card", free: true },
-    { slug: "first-draft-prompt", title: "Write a prompt that gets a usable first draft", minutes: 11, module: "Start safely", cover: "First prompt", tool: "four-part-prompt" },
+    { slug: "safe-inputs", title: "Decide what is safe to put into an AI tool", minutes: 9, module: "Start safely", cover: "Safe inputs", tool: "safe-inputs-card", free: true, body: safeInputs },
+    { slug: "first-draft-prompt", title: "Write a prompt that gets a usable first draft", minutes: 11, module: "Start safely", cover: "First prompt", tool: "four-part-prompt", body: firstDraft },
     { slug: "summarize-and-verify", title: "Summarize a long loan package into a one-page brief you can verify", minutes: 12, module: "Everyday tasks", cover: "Credit brief", tool: "credit-brief", body: creditBrief },
-    { slug: "check-an-answer", title: "Check an AI answer before you rely on it", minutes: 10, module: "Everyday tasks", cover: "Verify it", tool: "verify-checklist" },
-    { slug: "draft-a-letter", title: "Draft a customer or member letter", minutes: 12, module: "Everyday tasks", cover: "Letters", tool: "letter-prompts" },
-    { slug: "notes-to-actions", title: "Turn meeting notes into actions", minutes: 9, module: "Everyday tasks", cover: "Actions", tool: "meeting-actions" },
-    { slug: "rewrite-a-procedure", title: "Rewrite a procedure in plain steps", minutes: 11, module: "Everyday tasks", cover: "Procedures", tool: "procedure-rewriter" },
-    { slug: "spreadsheet-safely", title: "Analyze a spreadsheet without exposing accounts", minutes: 13, module: "Make it stick", cover: "Spreadsheets", tool: "deidentify-steps" },
-    { slug: "explain-your-use", title: "Explain your AI use to a manager or examiner", minutes: 10, module: "Make it stick", cover: "Explain it", tool: "use-case-record" },
-    { slug: "workflow-library", title: "Build your personal workflow library", minutes: 12, module: "Make it stick", cover: "Your library", tool: "workflow-library" },
+    { slug: "check-an-answer", title: "Check an AI answer before you rely on it", minutes: 10, module: "Everyday tasks", cover: "Verify it", tool: "verify-checklist", body: verifyAnswer },
+    { slug: "draft-a-letter", title: "Draft a customer or member letter", minutes: 12, module: "Everyday tasks", cover: "Letters", tool: "letter-prompts", body: draftLetter },
+    { slug: "notes-to-actions", title: "Turn meeting notes into actions", minutes: 9, module: "Everyday tasks", cover: "Actions", tool: "meeting-actions", body: notesToActions },
+    { slug: "rewrite-a-procedure", title: "Rewrite a procedure in plain steps", minutes: 11, module: "Everyday tasks", cover: "Procedures", tool: "procedure-rewriter", body: rewriteProcedure },
+    { slug: "spreadsheet-safely", title: "Analyze a spreadsheet without exposing accounts", minutes: 13, module: "Make it stick", cover: "Spreadsheets", tool: "deidentify-steps", body: spreadsheetSafely },
+    { slug: "explain-your-use", title: "Explain your AI use to a manager or examiner", minutes: 10, module: "Make it stick", cover: "Explain it", tool: "use-case-record", body: explainYourUse },
+    { slug: "workflow-library", title: "Build your personal workflow library", minutes: 12, module: "Make it stick", cover: "Your library", tool: "workflow-library", body: workflowLibrary },
   ],
 };
 
@@ -161,10 +164,10 @@ const firstHour: CourseInput = {
   status: "available",
   roles: ["all"],
   lessons: [
-    { slug: "what-is-safe", title: "Decide what is safe to put into an AI tool", minutes: 9, module: "Your first hour", cover: "Safe inputs", tool: "starter-classification", free: true },
-    { slug: "first-prompt", title: "Write a prompt that gets a usable first draft", minutes: 11, module: "Your first hour", cover: "First prompt", tool: "starter-prompt", free: true },
-    { slug: "verify-it", title: "Check an AI answer before you rely on it", minutes: 10, module: "Your first hour", cover: "Verify it", tool: "starter-verify", free: true },
-    { slug: "your-toolkit", title: "Set up your personal toolkit", minutes: 9, module: "Your first hour", cover: "Your toolkit", tool: "starter-library", free: true },
+    { slug: "what-is-safe", title: "Decide what is safe to put into an AI tool", minutes: 9, module: "Your first hour", cover: "Safe inputs", tool: "starter-classification", free: true, body: safeInputs },
+    { slug: "first-prompt", title: "Write a prompt that gets a usable first draft", minutes: 11, module: "Your first hour", cover: "First prompt", tool: "starter-prompt", free: true, body: firstDraft },
+    { slug: "verify-it", title: "Check an AI answer before you rely on it", minutes: 10, module: "Your first hour", cover: "Verify it", tool: "starter-verify", free: true, body: verifyAnswer },
+    { slug: "your-toolkit", title: "Set up your personal toolkit", minutes: 9, module: "Your first hour", cover: "Your toolkit", tool: "starter-library", free: true, body: workflowLibrary },
   ],
 };
 

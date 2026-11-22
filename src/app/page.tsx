@@ -113,7 +113,7 @@ export default function HomePage() {
               </div>
             ))}
           </div>
-          <PlaybookForm />
+          <PlaybookForm files={playbooks.map((p) => ({ slug: p.slug, title: p.title }))} />
         </section>
 
         <section className="wrap pt-16">

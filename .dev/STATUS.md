@@ -9,8 +9,8 @@
 
 ## Last Session
 - **Date:** 2026-11-21
-- **Summary:** Project scaffolded by PM plugin. A demo-mode front end covering all approved screens was built in the same session; see README for what is and is not wired.
-- **Next:** Start building with /dev:package start BP-01 (review the demo-mode code against BP-01 to BP-03 first)
+- **Summary:** Project scaffolded by PM plugin. In the same session a demo-mode build was written ahead of the packages: all screens, all 14 lessons, tool and playbook downloads, certificate PDF, video scripts, email templates, legal drafts and a draft accounts migration. No package is marked done because no acceptance criteria have been formally checked.
+- **Next:** Review the lesson content, then start BP-04 Accounts. Check the existing code against BP-01 to BP-03, BP-05, BP-08, BP-09 and BP-11 before rebuilding anything.
 - **Blockers:** Domain not chosen; Supabase, Stripe, Mux, AI gateway, Resend and MailerLite keys needed for BP-04, BP-06, BP-07, BP-08 and BP-10
 
 ## Package Overview

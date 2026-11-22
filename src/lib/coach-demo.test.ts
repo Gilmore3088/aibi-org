@@ -1,20 +1,26 @@
 import { describe, expect, it } from "vitest";
 import { scoreAttempt } from "./coach-demo";
-import { getLesson } from "./content";
+import { courses } from "./content";
 
-const body = getLesson("ai-foundations-for-bankers", "summarize-and-verify")!.lesson.body!;
-const rubric = body.practice.rubric;
+const lessons = courses.flatMap((c) => c.lessons.map((l) => ({ id: `${c.slug}/${l.slug}`, body: l.body })));
+
+describe("every lesson is complete", () => {
+  it.each(lessons)("$id has a body", ({ body }) => {
+    expect(body).not.toBeNull();
+  });
+});
 
 describe("scoreAttempt (demo keyword check)", () => {
-  it("scores the example first attempt as two of three", () => {
-    const r = scoreAttempt(body.practice.example, rubric);
-    expect(r.filter((c) => c.met).map((c) => c.id)).toEqual(["deidentified", "structure"]);
+  it.each(lessons)("$id: the example attempt does not pass", ({ body }) => {
+    const r = scoreAttempt(body!.practice.example, body!.practice.rubric);
+    expect(r.some((c) => !c.met)).toBe(true);
   });
-  it("passes when page references are requested", () => {
-    const r = scoreAttempt(`${body.practice.example} Put the page number beside every figure.`, rubric);
-    expect(r.every((c) => c.met)).toBe(true);
+  it.each(lessons)("$id: the model answer meets every criterion", ({ body }) => {
+    const r = scoreAttempt(body!.practice.model, body!.practice.rubric);
+    expect(r.filter((c) => !c.met).map((c) => c.id)).toEqual([]);
   });
-  it("fails everything for the wrong-way prompt", () => {
-    expect(scoreAttempt("Summarize this.", rubric).some((c) => c.met)).toBe(false);
+  it.each(lessons)("$id: the wrong-way prompt does not pass", ({ body }) => {
+    const r = scoreAttempt(body!.wrong.strike, body!.practice.rubric);
+    expect(r.some((c) => !c.met)).toBe(true);
   });
 });

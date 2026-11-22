@@ -37,7 +37,7 @@ export function CoachPanel({ body, mode, takeawayHref, practiceHref }: { body: L
   const [messages, setMessages] = useState<Message[]>([]);
   const [draft, setDraft] = useState(mode === "practice" ? body.practice.example : "");
   const [passed, setPassed] = useState(false);
-  const attempts = messages.filter((m) => m.from === "learner").length;
+  const attempts = messages.filter((m) => m.from === "coach" && m.results).length;
 
   function send(text: string) {
     const trimmed = text.trim();
@@ -108,6 +108,10 @@ export function CoachPanel({ body, mode, takeawayHref, practiceHref }: { body: L
 
         {passed ? (
           <Link href={takeawayHref} className="inline-flex min-h-12 items-center justify-center gap-2 self-start rounded-[10px] bg-acc px-5 text-[15px] font-semibold text-white no-underline hover:bg-acc-deep">Go to your takeaway<Icon name="arrow" size={16} /></Link>
+        ) : null}
+
+        {mode === "practice" && attempts >= 2 && !passed ? (
+          <button type="button" onClick={() => setDraft(body.practice.model)} className="min-h-11 cursor-pointer self-start rounded-[10px] border border-rule bg-white px-4 text-sm font-semibold hover:bg-surf">Show a model answer</button>
         ) : null}
 
         <div className="flex flex-col gap-2.5">

@@ -7,8 +7,9 @@ export const registerEntry = z.object({
   issued: z.string(),
   status: z.enum(["in force", "proposed", "resource"]),
   url: z.string().url().nullable(),
-  // null means not yet checked against the agency's own document
+  // null means not yet checked against the agency's own page
   lastReviewed: z.string().nullable(),
+  note: z.string().default(""),
 });
 
 export const rubricCriterion = z.object({
@@ -31,6 +32,8 @@ export const lessonBody = z.object({
   practice: z.object({
     instruction: z.string(),
     example: z.string(),
+    // A request that meets every criterion; offered after two failed attempts.
+    model: z.string(),
     rubric: z.array(rubricCriterion).min(1),
     sample: z.object({
       title: z.string(),
@@ -48,7 +51,8 @@ export const lessonBody = z.object({
     }),
   }),
   questions: z.array(z.object({ q: z.string(), a: z.string() })),
-  sources: z.array(z.string()).min(1),
+  // Register entries this lesson relies on. Empty when the lesson makes no regulatory claim.
+  sources: z.array(z.string()),
 });
 
 export const lesson = z.object({
@@ -76,6 +80,8 @@ export const course = z.object({
   lessons: z.array(lesson),
 });
 
+export const section = z.object({ heading: z.string(), items: z.array(z.string()).min(1) });
+
 export const tool = z.object({
   slug: z.string(),
   kind: z.string(),
@@ -83,6 +89,7 @@ export const tool = z.object({
   summary: z.string(),
   prompt: z.string().nullable().default(null),
   checks: z.array(z.string()).default([]),
+  sections: z.array(section).default([]),
 });
 
 export const playbook = z.object({
@@ -90,6 +97,8 @@ export const playbook = z.object({
   kind: z.string(),
   title: z.string(),
   summary: z.string(),
+  intro: z.string(),
+  sections: z.array(section).min(1),
 });
 
 export type RegisterEntry = z.infer<typeof registerEntry>;
@@ -98,4 +107,5 @@ export type LessonBody = z.infer<typeof lessonBody>;
 export type Course = z.infer<typeof course>;
 export type Tool = z.infer<typeof tool>;
 export type Playbook = z.infer<typeof playbook>;
+export type Section = z.infer<typeof section>;
 export type RubricCriterion = z.infer<typeof rubricCriterion>;

@@ -1,3 +1,4 @@
+import type { Tool } from "@/content/schema";
 import { Icon } from "./ui";
 
 const TINTS = ["#e3efea", "#f3e7d6", "#e4e8f0", "#f1e3dd", "#e9e9dc"];
@@ -61,6 +62,27 @@ export function BriefSheet() {
           </tbody>
         </table>
         <div className="border-t border-line pt-3 text-[13px] text-mute">Verified against source by: ________</div>
+      </div>
+    </div>
+  );
+}
+
+/** Any tool drawn as a document, from its sections. */
+export function ToolSheet({ tool }: { tool: Tool }) {
+  if (tool.slug === "credit-brief") return <BriefSheet />;
+  return (
+    <div className="rounded-[14px] bg-poster p-5 sm:p-7">
+      <div className="flex flex-col gap-4 rounded-md bg-white px-6 py-7 shadow-sheet sm:px-8">
+        <div className="flex justify-between gap-3 text-[11px] font-bold uppercase tracking-[0.06em] text-mute"><span>{tool.kind}</span><span>AI Banking Institute</span></div>
+        <div className="border-b-2 border-ink pb-3 text-xl font-bold tracking-[-0.015em]">{tool.title}</div>
+        {tool.sections.map((s) => (
+          <div key={s.heading} className="flex flex-col gap-1.5">
+            <div className="text-[13px] font-bold">{s.heading}</div>
+            <ul className="flex flex-col gap-1 text-[13px] leading-snug text-body">
+              {s.items.map((item) => <li key={item} className="border-l-2 border-line pl-2.5">{item}</li>)}
+            </ul>
+          </div>
+        ))}
       </div>
     </div>
   );

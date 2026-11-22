@@ -2,7 +2,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { CopyButton } from "@/components/Interactive";
 import { Sources } from "@/components/Sources";
-import { BriefSheet, DocThumb } from "@/components/Thumb";
+import { ToolSheet } from "@/components/Thumb";
 import { Footer, TopBar } from "@/components/TopBar";
 import { ButtonLink, Eyebrow, Icon, TickList } from "@/components/ui";
 import { ValueReceipt } from "@/components/ValueReceipt";
@@ -24,13 +24,11 @@ export default async function ToolPage({ params }: { params: Promise<{ tool: str
         <nav aria-label="Breadcrumb" className="text-[13px] text-mute"><Link href="/hub" className="text-mute">My toolkit</Link> / {tool.title}</nav>
         <div className="flex flex-wrap items-start gap-10">
           <div className="flex min-w-0 flex-[1_1_380px] flex-col gap-4">
-            {slug === "credit-brief" ? <BriefSheet /> : (
-              <div className="flex flex-col items-center gap-4 rounded-[14px] bg-poster px-6 py-12 text-center">
-                <DocThumb />
-                <p className="max-w-[320px] text-sm text-body">The file for this tool is written with its lesson and is not in the demo yet.</p>
-              </div>
-            )}
-            <p className="text-[13px] text-mute">Downloads as .docx and PDF arrive with the toolkit package.</p>
+            <ToolSheet tool={tool} />
+            <div className="flex flex-wrap gap-2.5">
+              <a href={`/downloads/tools/${slug}.docx`} download className="inline-flex min-h-12 items-center justify-center gap-2 rounded-[10px] bg-acc px-5 text-[15px] font-semibold text-white no-underline hover:bg-acc-deep"><Icon name="download" size={16} />Download Word file</a>
+              <a href={`/downloads/tools/${slug}.pdf`} download className="inline-flex min-h-12 items-center justify-center gap-2 rounded-[10px] border border-rule bg-white px-5 text-[15px] font-semibold text-ink no-underline hover:bg-surf">Download PDF</a>
+            </div>
           </div>
           <div className="flex min-w-0 flex-[1.15_1_420px] flex-col gap-7">
             <div className="flex flex-col gap-2.5">

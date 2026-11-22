@@ -46,7 +46,8 @@ export default async function CertificatePage({ params }: { params: Promise<{ co
           <div className="flex min-w-0 flex-[1_1_320px] flex-col gap-6">
             {earned ? (
               <>
-                <p className="rounded-[10px] bg-surf px-4 py-3 text-[13px] text-mute">PDF download, LinkedIn and email sharing arrive with the certificate package.</p>
+                <a href={`/certificate/${slug}/pdf`} className="inline-flex min-h-12 items-center justify-center gap-2 rounded-[10px] bg-acc px-5 text-[15px] font-semibold text-white no-underline hover:bg-acc-deep"><Icon name="download" size={16} />Download PDF</a>
+                <p className="text-[13px] text-mute">The PDF uses the sample learner name until accounts are connected.</p>
                 <section className="overflow-hidden rounded-[14px] border border-line">
                   <dl className="flex flex-wrap gap-4 px-5 py-[18px]">
                     {[[String(count), "lessons"], [String(count), "tools kept"]].map(([v, l]) => (

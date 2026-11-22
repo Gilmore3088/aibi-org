@@ -54,11 +54,18 @@ export function ChoiceCards({ options }: { options: { title: string; detail: str
   );
 }
 
-export function PlaybookForm() {
+export function PlaybookForm({ files }: { files: { slug: string; title: string }[] }) {
   const [state, setState] = useState<"idle" | "error" | "done">("idle");
   const [email, setEmail] = useState("");
   if (state === "done") {
-    return <p role="status" className="rounded-[10px] bg-acc-tint px-4 py-3 text-sm font-semibold text-acc-deep">Demo: nothing was sent. Once email is connected, all three playbooks go to {email}.</p>;
+    return (
+      <div role="status" className="flex flex-col gap-2 rounded-[10px] bg-acc-tint px-4 py-3 text-sm text-acc-deep">
+        <span className="font-semibold">Email is not connected in this demo, so nothing was sent to {email}. Download the files here:</span>
+        <span className="flex flex-wrap gap-x-5 gap-y-1">
+          {files.map((f) => <a key={f.slug} href={`/downloads/playbooks/${f.slug}.pdf`} download className="font-semibold text-acc-deep underline">{f.title}</a>)}
+        </span>
+      </div>
+    );
   }
   return (
     <form
