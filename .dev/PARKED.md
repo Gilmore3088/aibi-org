@@ -14,3 +14,11 @@ that aren't in a build package yet. PM maintains this list.
 - **Continuing-education credit.** Mentioned as a future option; needs research into accrediting bodies.
 - **Content review.** Every lesson, tool and playbook was drafted by AI. A banker and a compliance reviewer should read each one before it is sold.
 - **Rubric wording for real AI scoring.** The demo rubric uses keyword signals. BP-10 should replace signals with scoring guidance for the model.
+
+## Added 2026-11-22
+- Legal pages on the site: build `/terms`, `/privacy`, `/refunds` and footer links once a lawyer has reviewed the drafts in `docs/legal/`.
+- Refunds removing access automatically (Stripe `charge.refunded` webhook).
+- Per-visitor rate limit on the playbook form and sign-in, at the hosting layer.
+- Moving learners from the existing site's database, if wanted. Nothing was migrated.
+- Real photography or video stills for covers.
+- A screen reader pass and real-device testing by a person.

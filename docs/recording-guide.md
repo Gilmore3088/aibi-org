@@ -25,7 +25,10 @@ How to record each lesson video from the scripts in `docs/video-scripts/`.
 
 ## After recording
 
-1. Upload to Mux. Copy the playback ID into the lesson's `muxPlaybackId` in the content files.
+1. Upload to Mux. For a lesson offered as a free preview (its body has `open: true`), give the asset a **public** playback ID. For every other lesson give it a **signed** playback ID. Turn on auto-generated captions for the asset.
+1. Copy the playback ID into the lesson's `muxPlaybackId` in `src/content/lessons.ts`.
+1. After reviewing the captions, paste the final wording into the lesson's `transcript`, one paragraph per entry. Until then the page shows the lesson script.
+1. For signed videos, the site needs a Mux signing key: Mux, Settings, Signing Keys, create one, and set `MUX_SIGNING_KEY_ID` and `MUX_SIGNING_PRIVATE_KEY` (the base64 text Mux shows, on one line).
 2. Review the generated captions and correct banking terms.
 3. Set the chapter times in the lesson's `video.chapters` to match the final cut.
 4. Watch the lesson once in the app on a phone.

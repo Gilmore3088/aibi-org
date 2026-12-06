@@ -1,11 +1,12 @@
 /**
  * Generates downloadable files and video scripts from the content files.
  *   npm run assets
- * Outputs: public/downloads/{tools,playbooks}/*.{docx,pdf} and docs/video-scripts/*.md
+ * Outputs: public/downloads/playbooks/*.{docx,pdf} and docs/video-scripts/*.md
+ * Tool files are not written here: they are built on request for learners who have earned them.
  */
 import { mkdirSync, writeFileSync } from "node:fs";
 import path from "node:path";
-import { courses, getTool, playbooks, tools } from "../src/lib/content";
+import { courses, getTool, playbooks } from "../src/lib/content";
 import { documentDocx } from "../src/lib/files/docx";
 import { documentPdf, type FileDoc } from "../src/lib/files/pdf";
 
@@ -22,7 +23,7 @@ async function files(dir: string, slug: string, d: FileDoc) {
 }
 
 function script(courseTitle: string, n: number, lesson: (typeof courses)[number]["lessons"][number]): string {
-  const b = lesson.body!;
+  const b = lesson.body;
   const tool = getTool(lesson.tool)!;
   const list = (items: string[]) => items.map((i) => `- ${i}`).join("\n");
   return `# Lesson ${n}: ${lesson.title}
@@ -89,17 +90,15 @@ ${list(tool.checks)}
 }
 
 async function main() {
-  for (const t of tools) await files("tools", t.slug, t);
   for (const p of playbooks) await files("playbooks", p.slug, { kind: p.kind, title: p.title, summary: p.intro, sections: p.sections });
   let scripts = 0;
   for (const c of courses) {
     for (const [i, l] of c.lessons.entries()) {
-      if (!l.body) continue;
       writeFileSync(out("docs", "video-scripts", c.slug, `${String(i + 1).padStart(2, "0")}-${l.slug}.md`), script(c.title, i + 1, l));
       scripts++;
     }
   }
-  console.log(`Wrote ${tools.length} tools, ${playbooks.length} playbooks (docx and pdf each) and ${scripts} video scripts.`);
+  console.log(`Wrote ${playbooks.length} playbooks (docx and pdf each) and ${scripts} video scripts. Tool files are built on request by /api/tools/[tool]/download.`);
 }
 
 main().catch((e) => {

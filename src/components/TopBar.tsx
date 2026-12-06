@@ -1,5 +1,7 @@
 import Link from "next/link";
-import { demo } from "@/lib/demo";
+import { useId } from "react";
+import { signOut } from "@/app/actions/account";
+import { isSignedIn, type Learner } from "@/lib/learner-state";
 import { ButtonLink, Icon } from "./ui";
 
 export function Logo() {
@@ -11,30 +13,34 @@ export function Logo() {
   );
 }
 
-export function TopBar({ signedIn = false }: { signedIn?: boolean }) {
+/** Pass the learner on signed-in pages; leave it out on public pages. */
+export function TopBar({ learner }: { learner?: Learner }) {
+  const signedIn = learner ? isSignedIn(learner) : false;
+  const searchId = useId();
   const link = "text-sm font-medium text-ink no-underline hover:text-acc";
   return (
     <header className="border-b border-line bg-white">
       <div className="flex flex-wrap items-center gap-x-7 gap-y-3 px-5 py-3 md:px-7">
         <Logo />
-        <form action="/search" role="search" className="flex h-[42px] min-w-0 max-w-[520px] flex-[1_1_240px] items-center gap-2.5 rounded-full border border-line bg-surf px-4">
+        <form action="/search" role="search" className="flex h-12 min-w-0 max-w-[520px] flex-[1_1_240px] items-center gap-2.5 rounded-full border border-line bg-surf px-4">
           <Icon name="search" size={17} className="text-mute" />
-          <label htmlFor="q" className="sr-only">Search lessons, tools and playbooks</label>
-          <input id="q" name="q" type="search" placeholder="Search lessons, tools and playbooks" className="min-w-0 flex-1 bg-transparent text-sm outline-none placeholder:text-mute" />
+          <label htmlFor={searchId} className="sr-only">Search lessons, tools and playbooks</label>
+          <input id={searchId} name="q" type="search" placeholder="Search lessons, tools and playbooks" className="h-full min-w-0 flex-1 bg-transparent text-sm outline-none placeholder:text-mute" />
         </form>
         <nav aria-label="Main" className="ml-auto flex flex-wrap items-center gap-6">
           {signedIn ? (
             <>
               <Link href="/" className={link}>Browse</Link>
               <Link href="/hub" className={link}>My toolkit</Link>
-              <span role="img" aria-label="Account" className="flex size-9 items-center justify-center rounded-full bg-acc text-[13px] font-semibold text-white">{demo.initials}</span>
+              {learner?.mode === "account" ? <form action={signOut}><button type="submit" className={`${link} min-h-11 cursor-pointer`}>Sign out</button></form> : null}
+              <span role="img" aria-label="Account" className="flex size-9 items-center justify-center rounded-full bg-acc text-[13px] font-semibold text-white">{learner?.initials}</span>
             </>
           ) : (
             <>
               <Link href="/#courses" className={link}>Courses</Link>
               <Link href="/#playbooks" className={link}>Free playbooks</Link>
-              <Link href="/hub" className={link}>Log in</Link>
-              <ButtonLink href="/join" variant="dark" className="min-h-10 px-4 text-sm">Join free</ButtonLink>
+              <Link href="/hub" prefetch={false} className={link}>Log in</Link>
+              <ButtonLink href="/join" variant="dark" className="min-h-11 px-5 text-sm">Join free</ButtonLink>
             </>
           )}
         </nav>
@@ -51,13 +57,4 @@ export function MiniHeader({ right }: { right: React.ReactNode }) {
   );
 }
 
-export function Footer() {
-  return (
-    <footer className="mt-16 border-t border-line">
-      <div className="wrap flex flex-wrap justify-between gap-3 py-6 text-[13px] text-mute">
-        <span>AI Banking Institute</span>
-        <span>Educational content. Not legal or compliance advice.</span>
-      </div>
-    </footer>
-  );
-}
+export { Footer } from "./Footer";

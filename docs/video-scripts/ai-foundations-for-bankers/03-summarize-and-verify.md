@@ -30,7 +30,7 @@ SAY: Do not send this. Close it and start again.
 
 ## 3. The right way (about 3 minutes)
 
-SHOW: Type this request and send it. Use the fictional sample: Harbor Street Bakery loan package.
+SHOW: Type this request and send it. Use the fictional sample: Sample Bakery Co. loan package.
 
 > Using only the attached de-identified package, write a one-page brief: purpose, repayment sources, key ratios with page references, and open questions. Mark anything you could not find.
 

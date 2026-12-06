@@ -1,5 +1,8 @@
 import { z } from "zod";
 
+/** Lowercase words joined by hyphens; used in addresses and file names. */
+export const slug = z.string().regex(/^[a-z0-9]+(-[a-z0-9]+)*$/, "use lowercase letters, numbers and hyphens");
+
 export const registerEntry = z.object({
   id: z.string(),
   title: z.string(),
@@ -24,6 +27,10 @@ export const lessonBody = z.object({
   summary: z.string(),
   video: z.object({
     muxPlaybackId: z.string().nullable(),
+    // "public" plays for anyone and is required for lessons with a free preview. "signed" plays only with a short-lived token.
+    policy: z.enum(["public", "signed"]).default("signed"),
+    // The words spoken in the recorded video, one paragraph per entry. Until set, the page shows the lesson script instead.
+    transcript: z.array(z.string()).default([]),
     duration: z.string(),
     chapters: z.array(z.object({ label: z.string(), time: z.string() })).length(5),
   }),
@@ -56,14 +63,15 @@ export const lessonBody = z.object({
 });
 
 export const lesson = z.object({
-  slug: z.string(),
-  title: z.string(),
+  slug: slug,
+  title: z.string().min(1),
   minutes: z.number().int().positive(),
   module: z.string(),
   cover: z.string(),
-  tool: z.string(),
+  tool: z.string().min(1),
   free: z.boolean().default(false),
-  body: lessonBody.nullable().default(null),
+  // Required: a lesson with no video block, rubric or takeaway tool cannot be published.
+  body: lessonBody,
 });
 
 export const course = z.object({

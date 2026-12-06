@@ -1,13 +1,15 @@
 import type { Course, Lesson, LessonBody } from "./schema";
 import { draftLetter, explainYourUse, firstDraft, notesToActions, rewriteProcedure, safeInputs, spreadsheetSafely, verifyAnswer, workflowLibrary } from "./lessons";
 
-type LessonInput = Omit<Lesson, "free" | "body"> & { free?: boolean; body?: LessonBody };
+type LessonInput = Omit<Lesson, "free"> & { free?: boolean };
 type CourseInput = Omit<Course, "lessons"> & { lessons: LessonInput[] };
 
 const creditBrief: LessonBody = {
   summary: "You will leave with a credit brief template and a verification checklist.",
   video: {
     muxPlaybackId: null,
+    policy: "signed",
+    transcript: [],
     duration: "6:30",
     chapters: [
       { label: "Task", time: "0:00" },
@@ -66,7 +68,7 @@ const creditBrief: LessonBody = {
       },
     ],
     sample: {
-      title: "Harbor Street Bakery loan package",
+      title: "Sample Bakery Co. loan package",
       meta: "38 pages · fictional borrower",
       pages: [
         {

@@ -82,7 +82,7 @@ export async function documentPdf(d: FileDoc): Promise<Uint8Array> {
   return w.doc.save();
 }
 
-export async function certificatePdf(c: { learner: string; course: string; completed: string; id: string }): Promise<Uint8Array> {
+export async function certificatePdf(c: { learner: string; course: string; completed: string; id: string; verifyUrl?: string }): Promise<Uint8Array> {
   const doc = await PDFDocument.create();
   const regular = await doc.embedFont(StandardFonts.Helvetica);
   const bold = await doc.embedFont(StandardFonts.HelveticaBold);
@@ -97,5 +97,6 @@ export async function certificatePdf(c: { learner: string; course: string; compl
   page.drawText("including scored practice in every lesson.", { x: 84, y: 260, size: 13, font: regular, color: MUTE });
   page.drawLine({ start: { x: 84, y: 130 }, end: { x: 708, y: 130 }, thickness: 0.75, color: LINE });
   page.drawText(`Completed ${c.completed}        Certificate ID ${c.id}`, { x: 84, y: 108, size: 10, font: regular, color: MUTE });
+  if (c.verifyUrl) page.drawText(`Verify at ${c.verifyUrl}`, { x: 84, y: 92, size: 10, font: regular, color: MUTE });
   return doc.save();
 }

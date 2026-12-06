@@ -1,5 +1,8 @@
-import type { LessonBody } from "@/content/schema";
+import type { Lesson, LessonBody } from "@/content/schema";
+import { narration } from "@/lib/narration";
+import type { VideoSource } from "@/lib/video";
 import { Icon, Tag } from "../ui";
+import { MuxVideo } from "./MuxVideo";
 
 function highlight(text: string, phrases: string[]) {
   if (phrases.length === 0) return text;
@@ -9,38 +12,53 @@ function highlight(text: string, phrases: string[]) {
   );
 }
 
-export function VideoPlayer({ body }: { body: LessonBody }) {
-  // BP-08 replaces this poster with the Mux player and signed playback.
+/** The lesson video, or an honest placeholder when it is not recorded or not available to this viewer. */
+export function VideoPlayer({ body, source, title }: { body: LessonBody; source: VideoSource; title: string }) {
+  if (source.kind === "public" || source.kind === "signed") {
+    return <MuxVideo playbackId={source.playbackId} token={source.kind === "signed" ? source.token : undefined} title={title} />;
+  }
   return (
-    <div className="relative aspect-video overflow-hidden rounded-[14px] border border-line bg-poster">
-      <div aria-hidden="true" className="absolute inset-x-[6%] bottom-[17%] top-[9%] flex flex-col overflow-hidden rounded-[10px] bg-white shadow-[0_16px_40px_rgb(25_27_23/0.14)]">
-        <div className="flex items-center gap-1.5 border-b border-line px-3.5 py-2.5">
-          <span className="size-[9px] rounded-full bg-[#d9d5c8]" /><span className="size-[9px] rounded-full bg-[#d9d5c8]" /><span className="size-[9px] rounded-full bg-[#d9d5c8]" />
-          <span className="ml-2.5 text-xs text-mute">Approved AI assistant</span>
-        </div>
-        <div className="flex flex-1 flex-col gap-3.5 px-[6%] py-[5%]">
-          <div className="text-xs font-bold uppercase tracking-[0.06em] text-acc">The right way</div>
-          <div className="font-mono text-[13px] leading-relaxed md:text-[15px]">{highlight(body.right.prompt, body.right.highlights)}</div>
-        </div>
+    <div className="relative aspect-video overflow-hidden rounded-[24px] bg-surf">
+      <div aria-hidden="true" className="absolute inset-x-[9%] top-[12%] rounded-2xl bg-white px-[5%] py-[4%] shadow-[0_16px_48px_rgb(0_0_0/0.10)]">
+        <div className="line-clamp-4 font-mono text-[12px] leading-relaxed md:text-[15px]">{highlight(body.right.prompt, body.right.highlights)}</div>
       </div>
-      <button type="button" aria-label="Play lesson video (video not connected in this demo)" className="absolute left-1/2 top-[68%] flex size-[72px] -translate-x-1/2 -translate-y-1/2 cursor-pointer items-center justify-center rounded-full bg-ink text-white shadow-[0_10px_28px_rgb(25_27_23/0.3)]">
-        <Icon name="play" size={28} solid />
-      </button>
-      <div className="absolute inset-x-0 bottom-0 flex items-center gap-3.5 bg-ink/90 px-4 py-2.5 text-[13px] text-white">
-        <Icon name="play" size={16} solid />
-        <span className="tabular-nums">0:00 / {body.video.duration}</span>
-        <div className="h-1 flex-1 rounded-sm bg-white/30" />
-        <span>Captions</span><span>1x</span>
-      </div>
+      <p className="absolute inset-x-0 bottom-5 mx-auto w-fit max-w-[86%] rounded-full bg-white px-4 py-2 text-center text-[13px] font-medium text-ink shadow-[0_2px_10px_rgb(0_0_0/0.08)]">
+        {source.kind === "none" ? "Video not recorded yet. The full lesson is written out below." : "This video could not be loaded. The full lesson is written out below."}
+      </p>
     </div>
+  );
+}
+
+/** The lesson in words: the recorded transcript when there is one, otherwise the script the video follows. */
+export function Transcript({ lesson, open }: { lesson: Lesson; open: boolean }) {
+  const recorded = lesson.body.video.transcript;
+  return (
+    <details open={open} className="group rounded-[24px] bg-surf px-6 py-1">
+      <summary className="flex min-h-14 cursor-pointer list-none items-center justify-between gap-3 text-[15px] font-semibold [&::-webkit-details-marker]:hidden">
+        {recorded.length > 0 ? "Transcript" : "Read this lesson"}
+        <Icon name="back" size={16} className="-rotate-90 text-mute transition-transform group-open:rotate-90" />
+      </summary>
+      <div className="flex max-w-[680px] flex-col gap-6 pb-6 pt-1 text-[15px] leading-relaxed text-body">
+        {recorded.length > 0
+          ? recorded.map((p, i) => <p key={i}>{p}</p>)
+          : narration(lesson).map((section) => (
+              <section key={section.heading} className="flex flex-col gap-2.5">
+                <h3 className="text-[15px] font-semibold text-ink">{section.heading}</h3>
+                {section.paragraphs.map((p) => <p key={p}>{p}</p>)}
+                {section.quote ? <blockquote className="rounded-2xl bg-white px-4 py-3 font-mono text-[13.5px] text-ink">{section.quote}</blockquote> : null}
+                {section.points ? <ul className="flex list-disc flex-col gap-1 pl-5">{section.points.map((p) => <li key={p}>{p}</li>)}</ul> : null}
+              </section>
+            ))}
+      </div>
+    </details>
   );
 }
 
 function Panel({ tone, label, prompt, points }: { tone: "acc" | "rust"; label: string; prompt: React.ReactNode; points: string[] }) {
   return (
-    <div className="flex flex-col gap-3.5 rounded-xl border border-line p-5">
+    <div className="flex flex-col gap-4 rounded-[24px] bg-surf p-6">
       <div><Tag tone={tone}>{label}</Tag></div>
-      <div className="rounded-lg bg-surf px-4 py-3.5 font-mono text-[13.5px] leading-relaxed">{prompt}</div>
+      <div className="rounded-2xl bg-white px-4 py-3.5 font-mono text-[13.5px] leading-relaxed">{prompt}</div>
       <ul className="flex flex-col gap-2">
         {points.map((p) => (
           <li key={p} className="flex items-start gap-2.5 text-sm leading-normal">

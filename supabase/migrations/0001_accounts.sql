@@ -1,6 +1,6 @@
 -- Accounts, enrollments, progress, toolkit and value receipts.
--- UNTESTED DRAFT for BP-04: written from the spec, not yet run against a database.
 -- Every table has row-level security so a learner can read and write only their own rows.
+-- Tested against Postgres in tests/db/rls.test.ts. Not yet applied to a hosted Supabase project.
 
 create table public.profiles (
   id uuid primary key references auth.users (id) on delete cascade,
@@ -8,7 +8,7 @@ create table public.profiles (
   institution text not null default '',
   role text not null default '',
   focus_task text,
-  weekly_hours numeric check (weekly_hours is null or weekly_hours >= 0),
+  weekly_hours numeric check (weekly_hours is null or (weekly_hours >= 0 and weekly_hours <= 168)),
   created_at timestamptz not null default now()
 );
 
@@ -24,6 +24,7 @@ create table public.lesson_progress (
   user_id uuid not null references auth.users (id) on delete cascade,
   course_slug text not null,
   lesson_slug text not null,
+  started_at timestamptz not null default now(),
   practice_passed_at timestamptz,
   completed_at timestamptz,
   primary key (user_id, course_slug, lesson_slug)
@@ -52,19 +53,31 @@ alter table public.lesson_progress enable row level security;
 alter table public.toolkit enable row level security;
 alter table public.value_receipts enable row level security;
 
-create policy "own profile" on public.profiles for all using (auth.uid() = id) with check (auth.uid() = id);
--- Enrollments are written only by the Stripe webhook using the service role; learners may read their own.
-create policy "read own enrollments" on public.enrollments for select using (auth.uid() = user_id);
-create policy "own progress" on public.lesson_progress for all using (auth.uid() = user_id) with check (auth.uid() = user_id);
-create policy "own toolkit" on public.toolkit for all using (auth.uid() = user_id) with check (auth.uid() = user_id);
-create policy "own receipts" on public.value_receipts for all using (auth.uid() = user_id) with check (auth.uid() = user_id);
+-- (select auth.uid()) is evaluated once per statement rather than once per row.
+create policy "read own profile" on public.profiles for select to authenticated using ((select auth.uid()) = id);
+create policy "update own profile" on public.profiles for update to authenticated using ((select auth.uid()) = id) with check ((select auth.uid()) = id);
+-- Enrollments are written only by the server with the service role (Stripe webhook, free courses); learners may read their own.
+create policy "read own enrollments" on public.enrollments for select to authenticated using ((select auth.uid()) = user_id);
+-- Progress and earned tools are written only by the server after it has scored a practice attempt,
+-- so a learner cannot mark a lesson passed without passing it. Learners may read their own.
+create policy "read own progress" on public.lesson_progress for select to authenticated using ((select auth.uid()) = user_id);
+create policy "read own toolkit" on public.toolkit for select to authenticated using ((select auth.uid()) = user_id);
+create policy "own receipts" on public.value_receipts for all to authenticated using ((select auth.uid()) = user_id) with check ((select auth.uid()) = user_id);
 
--- Create a profile row when a user signs up.
+-- Create a profile row when a user signs up, from the details entered on the join form.
 create function public.handle_new_user() returns trigger language plpgsql security definer set search_path = '' as $$
 begin
-  insert into public.profiles (id) values (new.id);
+  insert into public.profiles (id, full_name, institution, role)
+  values (
+    new.id,
+    left(coalesce(new.raw_user_meta_data ->> 'full_name', ''), 120),
+    left(coalesce(new.raw_user_meta_data ->> 'institution', ''), 160),
+    left(coalesce(new.raw_user_meta_data ->> 'role', ''), 60)
+  );
   return new;
 end;
 $$;
+
+revoke execute on function public.handle_new_user() from public, anon, authenticated;
 
 create trigger on_auth_user_created after insert on auth.users for each row execute function public.handle_new_user();

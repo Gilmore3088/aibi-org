@@ -89,4 +89,33 @@
 - **Rationale:** A new project may be billable, and sign-in cannot be tested until email sending and a site address exist. Creating it now would leave untested infrastructure in the owner's account.
 - **Alternatives:** Create the project immediately.
 - **Revisit when:** The owner confirms which organization to use and BP-04 starts.
+- **Update 2026-11-22:** The account has one organization, which already holds another product's project. Creating a new project from the build session was attempted once and refused by the session's permission check, so it was not created. The owner creates it by following `docs/accounts-setup.md`.
+- **Update 2026-11-22 (later):** The owner connected the AI Banking Institute organization and asked for a new project. Created `aibi-learning-hub` (ref `xkectldanmuwrbncozzy`, us-west-1), applied migrations 0001 to 0005, and confirmed the access rules on the project itself. The existing site's project in the same organization was not touched. Keys are not set in the app; the owner copies them.
 
+## D-011: Cleaner visual direction
+- **Date:** 2026-11-21
+- **Package:** BP-02
+- **Context:** The owner asked for more visuals, less text and a cleaner design, in the manner of Apple's cleanliness with Coursera's content.
+- **Decision:** Neutral white and light gray surfaces, large tightly tracked headings, pill buttons, large radii, almost no borders, one green accent. Covers are line drawings on soft color fields with no text. Supporting copy is cut to one short line or removed.
+- **Rationale:** Owner direction. This supersedes the look described in D-006.
+- **Alternatives:** The denser product-style look approved earlier on the canvas.
+- **Revisit when:** Real photography or video stills are available to replace the drawn covers.
+- **Update 2026-11-22:** Owner approved the direction. It is applied to every page. The design canvas is retired; the app and `docs/design-system.md` are the reference.
+
+## D-012: Test accounts against a stand-in, not the hosted service
+- **Date:** 2026-11-22
+- **Package:** BP-04
+- **Context:** No Supabase project exists for this product, and the build session is not permitted to create one. Account features still had to be built and checked.
+- **Decision:** Tests run the real migrations and row-level security in an in-memory Postgres (PGlite), and the app's real Supabase client talks to a small stand-in server in `tests/fake-supabase/` for sign-in and data.
+- **Rationale:** This proves the SQL, the access rules and the app's wiring. It does not prove Supabase's own email delivery, rate limits or dashboard settings.
+- **Alternatives:** Wait for a real project; mock the client library (weaker, proves less).
+- **Revisit when:** A real project is connected. Run `docs/accounts-setup.md` section 6 and the launch checklist against it.
+
+## D-013: Emailed sign-in link carries a one-time token
+- **Date:** 2026-11-22
+- **Package:** BP-04
+- **Context:** Supabase's default email link completes sign-in only in the browser that requested it. Bankers often read email on a different device.
+- **Decision:** The sign-in handler accepts both forms; the setup guide configures the email template to send the one-time token form, which works on any device.
+- **Rationale:** Fewer failed sign-ins.
+- **Alternatives:** Default template only.
+- **Revisit when:** N/A

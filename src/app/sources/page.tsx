@@ -1,39 +1,34 @@
+import { cacheLife } from "next/cache";
 import { Footer, TopBar } from "@/components/TopBar";
+import { Icon, Tag } from "@/components/ui";
 import { register } from "@/lib/content";
+import { reviewIsDue } from "@/lib/register-check";
 
-export default function SourcesPage() {
+export default async function SourcesPage() {
+  "use cache";
+  cacheLife("days");
+  const today = new Date();
   return (
     <>
       <TopBar />
-      <main className="wrap flex w-full min-w-0 flex-col gap-6 pt-10">
-        <div className="flex max-w-[680px] flex-col gap-2">
-          <h1 className="text-[32px] font-bold tracking-[-0.03em]">Regulatory source register</h1>
-          <p className="text-base leading-relaxed text-body">The guidance documents our lessons rely on. Each lesson lists the entries it cites. This is educational material, not legal or compliance advice.</p>
+      <main className="wrap flex flex-col items-center gap-12 pt-14">
+        <div className="flex flex-col items-center gap-4 text-center">
+          <Icon name="book" size={28} className="text-acc" />
+          <h1 className="max-w-[720px] text-balance text-[36px] font-semibold leading-[1.05] tracking-[-0.04em] md:text-[52px]">The guidance behind the lessons.</h1>
+          <p className="max-w-[520px] text-[17px] text-mute">Educational material. Not legal or compliance advice.</p>
         </div>
-        <div role="region" aria-label="Source register table" tabIndex={0} className="w-full min-w-0 overflow-x-auto rounded-xl border border-line">
-          <table className="w-full min-w-[720px] border-collapse text-[15px]">
-            <thead>
-              <tr className="bg-surf text-left text-xs uppercase tracking-[0.05em] text-mute">
-                {["Document", "Issuer", "Issued", "Status", "Last reviewed"].map((h) => <th key={h} scope="col" className="px-4 py-3 font-semibold">{h}</th>)}
-              </tr>
-            </thead>
-            <tbody>
-              {register.map((r) => (
-                <tr key={r.id} className="border-t border-line">
-                  <th scope="row" className="px-4 py-4 text-left font-semibold">
-                    {r.url ? <a href={r.url} className="text-acc">{r.title}</a> : r.title}
-                    {r.note ? <span className="mt-1 block text-[13px] font-normal text-mute">{r.note}</span> : null}
-                  </th>
-                  <td className="px-4 py-4">{r.issuer}</td>
-                  <td className="whitespace-nowrap px-4 py-4">{r.issued}</td>
-                  <td className="px-4 py-4 capitalize">{r.status}</td>
-                  <td className="px-4 py-4">{r.lastReviewed ?? "Not yet reviewed"}</td>
-                </tr>
-              ))}
-            </tbody>
-          </table>
-        </div>
-        <p className="max-w-[720px] text-[13px] text-mute">Last reviewed means the title, issuer, date and link were confirmed on the issuing agency&apos;s own website on that date. It is not a legal review of the document.</p>
+        <ul className="grid w-full max-w-[880px] gap-4 sm:grid-cols-2">
+          {register.map((r) => (
+            <li key={r.id} className="flex flex-col gap-4 rounded-[24px] bg-surf p-7">
+              <div className="flex flex-wrap gap-2"><Tag tone={r.status === "proposed" ? "rust" : "acc"}><span className="capitalize">{r.status}</span></Tag>{reviewIsDue(r, today) ? <Tag tone="rust">Review due</Tag> : null}</div>
+              <h2 className="text-[19px] font-semibold leading-snug tracking-[-0.015em]">{r.url ? <a href={r.url} className="text-ink no-underline hover:text-acc">{r.title}</a> : r.title}</h2>
+              <p className="text-[15px] text-body">{r.issuer} · {r.issued}</p>
+              {r.note ? <p className="text-sm leading-normal text-mute">{r.note}</p> : null}
+              <p className="mt-auto pt-2 text-[13px] text-mute">{r.lastReviewed ? `Checked on the agency site ${r.lastReviewed}` : "Not yet checked"}</p>
+            </li>
+          ))}
+        </ul>
+        <p className="max-w-[560px] text-center text-[13px] text-mute">Checked means the title, issuer, date and link were confirmed on the issuing agency&apos;s own website. It is not a legal review.</p>
       </main>
       <Footer />
     </>

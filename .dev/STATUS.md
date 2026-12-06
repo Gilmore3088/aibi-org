@@ -1,38 +1,39 @@
 # Project Status
 
 ## Active Package
-- **Package:** None
-- **Branch:** main
-- **Status:** initialized
-- **Progress:** —
-- **Mode:** —
+- **Package:** BP-16 Integration Test (with BP-14 also open)
+- **Branch:** bp-16-integration-test
+- **Status:** in_progress, blocked on the owner
+- **Progress:** 6/7 tasks
+- **Mode:** narrator
 
 ## Last Session
-- **Date:** 2026-11-21
-- **Summary:** Project scaffolded by PM plugin. In the same session a demo-mode build was written ahead of the packages: all screens, all 14 lessons, tool and playbook downloads, certificate PDF, video scripts, email templates, legal drafts and a draft accounts migration. No package is marked done because no acceptance criteria have been formally checked.
-- **Next:** Review the lesson content, then start BP-04 Accounts. Check the existing code against BP-01 to BP-03, BP-05, BP-08, BP-09 and BP-11 before rebuilding anything.
-- **Blockers:** Domain not chosen; Supabase, Stripe, Mux, AI gateway, Resend and MailerLite keys needed for BP-04, BP-06, BP-07, BP-08 and BP-10
+- **Date:** 2026-11-22
+- **Summary:** Built BP-02 through BP-16 in one session. BP-01 to BP-13 and BP-15 are finished and in review. BP-14 (launch content) and BP-16 (integration test) are done as far as they can go without the owner. 194 unit and database tests, 94 demo browser tests (desktop and phone, with accessibility scans) and 28 account-mode browser tests pass locally. The Supabase project `aibi-learning-hub` exists with all five migrations applied and its access rules confirmed on the project itself.
+- **Next:** The owner works through `docs/launch-checklist.md`: GitHub and CI, keys for each service, lesson review and video recording, price, legal review. Then close BP-14 and BP-16. Post-MVP packages BP-17 to BP-19 are untouched.
+- **Update (later on 2026-11-22):** Code is on GitHub at Gilmore3088/aibi-learning-hub (private), all package branches pushed, pull request #1 open from `bp-16-integration-test` into `main`. Vercel is connected and built a preview of that branch successfully.
+- **Blockers:** Everything remaining needs the owner. CI has not yet completed a run on GitHub. No keys set, so no service except the database has been exercised for real. No video. Content unreviewed. Price is a placeholder. Legal drafts unreviewed and unpublished.
 
 ## Package Overview
 
 | Package | Name | State | Progress |
 |---------|------|-------|----------|
-| BP-01 | Foundation | not_started | 0/10 tasks |
-| BP-02 | Design System | not_started | 0/11 tasks |
-| BP-03 | Content Model | not_started | 0/10 tasks |
-| BP-04 | Accounts | not_started | 0/9 tasks |
-| BP-05 | Public Site and Task Search | not_started | 0/10 tasks |
-| BP-06 | Playbook Lead Capture | not_started | 0/7 tasks |
-| BP-07 | Stripe Purchasing | not_started | 0/8 tasks |
-| BP-08 | Guided Lesson Flow | not_started | 0/11 tasks |
-| BP-09 | Practice Workspace | not_started | 0/8 tasks |
-| BP-10 | AI Coach | not_started | 0/8 tasks |
-| BP-11 | Toolkit and Value Receipt | not_started | 0/8 tasks |
-| BP-12 | Learner Hub and Certificate | not_started | 0/8 tasks |
-| BP-13 | Regulatory Register | not_started | 0/7 tasks |
-| BP-14 | Launch Content | not_started | 0/11 tasks |
-| BP-15 | Phone and Accessibility Pass | not_started | 0/7 tasks |
-| BP-16 | Integration Test | not_started | 0/7 tasks |
+| BP-01 | Foundation | review | 10/10 tasks |
+| BP-02 | Design System | review | 11/11 tasks |
+| BP-03 | Content Model | review | 10/10 tasks |
+| BP-04 | Accounts | review | 9/9 tasks |
+| BP-05 | Public Site and Task Search | review | 10/10 tasks |
+| BP-06 | Playbook Lead Capture | review | 7/7 tasks |
+| BP-07 | Stripe Purchasing | review | 8/8 tasks |
+| BP-08 | Guided Lesson Flow | review | 11/11 tasks |
+| BP-09 | Practice Workspace | review | 8/8 tasks |
+| BP-10 | AI Coach | review | 8/8 tasks |
+| BP-11 | Toolkit and Value Receipt | review | 8/8 tasks |
+| BP-12 | Learner Hub and Certificate | review | 8/8 tasks |
+| BP-13 | Regulatory Register | review | 7/7 tasks |
+| BP-14 | Launch Content | in_progress | 10/11 tasks (blocked on owner) |
+| BP-15 | Phone and Accessibility Pass | review | 7/7 tasks |
+| BP-16 | Integration Test | in_progress | 6/7 tasks (blocked on owner) |
 | BP-17 | Role Course Library (post-MVP) | not_started | 0/8 tasks |
 | BP-18 | Team Seats and Manager View (post-MVP) | not_started | 0/10 tasks |
 | BP-19 | Cohort Leadership Course (post-MVP) | not_started | 0/9 tasks |

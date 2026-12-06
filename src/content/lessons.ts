@@ -13,6 +13,8 @@ type Input = {
   sample: { title: string; meta: string; pages: Table[] };
   questions: LessonBody["questions"];
   sources?: string[];
+  /** Set true when the lesson is offered as a free preview anywhere, so its video must play without sign-in. */
+  open?: boolean;
 };
 
 const FICTIONAL = "Figures and names are fictional and for practice only.";
@@ -22,6 +24,8 @@ function lesson(i: Input): LessonBody {
     summary: i.summary,
     video: {
       muxPlaybackId: null,
+      policy: i.open ? "public" : "signed",
+      transcript: [],
       duration: i.duration,
       chapters: [
         { label: "Task", time: "0:00" },
@@ -46,6 +50,7 @@ function lesson(i: Input): LessonBody {
 }
 
 export const safeInputs = lesson({
+  open: true,
   summary: "You will leave with a desk card that sorts information into safe, restricted and never.",
   duration: "5:10",
   wrong: {
@@ -92,6 +97,7 @@ export const safeInputs = lesson({
 });
 
 export const firstDraft = lesson({
+  open: true,
   summary: "You will leave with a four-part prompt template you can reuse for most writing tasks.",
   duration: "6:05",
   wrong: {
@@ -129,6 +135,7 @@ export const firstDraft = lesson({
 });
 
 export const verifyAnswer = lesson({
+  open: true,
   summary: "You will leave with a checklist for verifying any AI answer before you use it.",
   duration: "5:40",
   wrong: {
@@ -350,6 +357,7 @@ export const explainYourUse = lesson({
 });
 
 export const workflowLibrary = lesson({
+  open: true,
   summary: "You will leave with your tools organized into a library you can use every day.",
   duration: "5:15",
   wrong: {
