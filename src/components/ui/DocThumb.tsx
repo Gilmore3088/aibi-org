@@ -15,7 +15,7 @@ export function DocThumb({ size = "md" }: { size?: "sm" | "md" }) {
 
 function Sheet({ kind, title, children }: { kind: string; title: string; children: React.ReactNode }) {
   return (
-    <div className="rounded-[24px] bg-surf p-6 sm:p-10">
+    <div className="rounded-xl bg-surf p-6 sm:p-10">
       <div className="mx-auto flex max-w-[520px] flex-col gap-4 rounded-xl bg-white px-6 py-8 shadow-sheet sm:px-9">
         <div className="text-xs font-medium text-mute">{kind}</div>
         <div className="border-b border-ink pb-4 text-[22px] font-semibold tracking-[-0.02em]">{title}</div>

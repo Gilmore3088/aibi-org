@@ -29,7 +29,7 @@ async function Body({ params }: { params: Promise<{ tool: string }> }) {
       <main className="wrap flex flex-col gap-16 pt-14">
         <section className="flex flex-col items-center gap-6 text-center">
           <Link href="/hub" className="flex items-center gap-1 text-sm font-medium text-acc no-underline hover:underline"><Icon name="back" size={14} />My toolkit</Link>
-          <h1 className="max-w-[720px] text-balance text-[36px] font-semibold leading-[1.05] tracking-[-0.04em] md:text-[52px]">{tool.title}</h1>
+          <h1 className="max-w-[720px] text-balance text-[30px] font-bold leading-[1.1] tracking-[-0.03em] md:text-[40px]">{tool.title}</h1>
           <p className="max-w-[540px] text-pretty text-[19px] leading-normal text-mute">{tool.summary}</p>
           <div className="flex flex-wrap justify-center gap-3">
             <ButtonAnchor href={`/api/tools/${slug}/download?format=docx`} download className="min-h-[52px] px-7 text-[17px]"><Icon name="download" size={16} />Word</ButtonAnchor>
@@ -41,7 +41,7 @@ async function Body({ params }: { params: Promise<{ tool: string }> }) {
           {tool.prompt ? (
             <section id="prompt" className="flex flex-col gap-4">
               <div className="flex items-center justify-between gap-3"><h2 className="text-[22px] font-semibold tracking-[-0.02em]">The prompt</h2><CopyButton text={tool.prompt} /></div>
-              <div className="rounded-[20px] bg-surf px-6 py-5 font-mono text-sm leading-relaxed">{tool.prompt}</div>
+              <div className="rounded-xl bg-surf px-6 py-5 font-mono text-sm leading-relaxed">{tool.prompt}</div>
             </section>
           ) : null}
           {tool.checks.length > 0 ? (

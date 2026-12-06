@@ -2,7 +2,8 @@ import { Suspense } from "react";
 import { Loading } from "@/components/Loading";
 import { LessonShell, loadLesson } from "@/components/lesson/LessonShell";
 import { StepTracker } from "@/components/ui";
-import { artFor, Thumb, ToolSheet } from "@/components/ui";
+import { LessonCover } from "@/components/Cover";
+import { ToolSheet } from "@/components/ui";
 import { ButtonLink, Icon } from "@/components/ui";
 import { ValueReceipt } from "@/components/ValueReceipt";
 import { getTool, lessonHref } from "@/lib/content";
@@ -31,8 +32,8 @@ async function Body({ params }: { params: Promise<{ course: string; lesson: stri
           <ToolSheet tool={tool} limit={2} />
           <ValueReceipt tool={tool.slug} initial={ctx.learner.receipts[tool.slug] ?? (ctx.learner.mode === "demo" ? { before: 60, after: 15, perMonth: 8 } : null)} mode={ctx.learner.mode} />
           {next ? (
-            <section aria-label="Up next" className="flex flex-wrap items-center gap-6 rounded-[24px] bg-surf p-5">
-              <div className="w-full max-w-[200px]"><Thumb art={artFor(getTool(next.tool)?.kind ?? "")} duration={`${next.minutes} min`} /></div>
+            <section aria-label="Up next" className="flex flex-wrap items-center gap-6 rounded-xl bg-surf p-5">
+              <div className="w-full max-w-[200px]"><LessonCover lesson={next} n={ctx.index + 2} /></div>
               <div className="flex min-w-0 flex-[1_1_240px] flex-col gap-1">
                 <div className="text-[13px] font-medium text-mute">Up next</div>
                 <div className="text-[20px] font-semibold leading-tight tracking-[-0.02em]">{next.title}</div>

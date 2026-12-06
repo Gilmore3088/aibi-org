@@ -1,5 +1,7 @@
 # Design system
 
+> Updated 2026-11-22 by decision D-014. Where this document and D-014 differ, D-014 wins: radii are 8 to 12px (not 24 to 28px), buttons and fields are squared, covers are `src/components/Cover.tsx` (real lesson and tool content on deep panels; the drawn `Thumb` covers are gone), content-page headlines are 30 to 44px bold and left-aligned, and cards have a hairline border.
+
 The look set by decision D-011: white and light gray surfaces, large tightly tracked headings, pill buttons, large rounded corners, almost no borders, one green accent. Few words; a picture where a picture can do the job.
 
 The app is the reference. The earlier design canvas shows the previous look and is retired.

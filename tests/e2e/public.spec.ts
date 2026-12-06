@@ -5,12 +5,11 @@ test("a visitor goes from the home page to a course and a free preview", async (
   await page.getByRole("link", { name: /AI Foundations for Bankers/ }).first().click();
   await expect(page).toHaveURL(/\/courses\/ai-foundations-for-bankers$/);
   await expect(page.getByRole("heading", { level: 1 })).toHaveText("AI Foundations for Bankers");
-  const lessons = page.getByRole("list").filter({ has: page.getByText("Decide what is safe to put into an AI tool") }).last();
-  await expect(page.locator("ol li")).toHaveCount(10);
-  await expect(page.locator("ol li").first()).toContainText("9 min");
-  await expect(page.locator("ol li").first().getByRole("link", { name: "Preview" })).toBeVisible();
-  await expect(page.locator("ol li").nth(1).getByText("Included with purchase")).toBeAttached();
-  await lessons.getByRole("link", { name: "Preview" }).first().click();
+  await expect(page.locator("details ol > li")).toHaveCount(10);
+  await expect(page.locator("details ol > li").first()).toContainText("9 min");
+  await expect(page.locator("details ol > li").first().getByRole("link", { name: "Preview" })).toBeVisible();
+  await expect(page.locator("details ol > li").nth(1).getByText("Included with purchase")).toBeAttached();
+  await page.locator("details ol > li").first().getByRole("link", { name: "Preview" }).click();
   await expect(page).toHaveURL(/\/learn\/ai-foundations-for-bankers\/safe-inputs$/);
 });
 
@@ -63,5 +62,5 @@ test("with email not connected, the playbook form says so and offers the files",
   await page.getByLabel("Work email").fill("ana@example.com");
   await page.getByRole("button", { name: "Send me all three" }).click();
   await expect(page.getByText(/Email is not connected in this demo, so nothing was sent/)).toBeVisible();
-  await expect(page.getByRole("link", { name: "What never to paste into an AI tool" })).toHaveAttribute("href", "/downloads/playbooks/never-paste.pdf");
+  await expect(page.locator("#playbooks").getByRole("link", { name: "What never to paste into an AI tool" })).toHaveAttribute("href", "/downloads/playbooks/never-paste.pdf");
 });

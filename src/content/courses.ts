@@ -2,7 +2,7 @@ import type { Course, Lesson, LessonBody } from "./schema";
 import { draftLetter, explainYourUse, firstDraft, notesToActions, rewriteProcedure, safeInputs, spreadsheetSafely, verifyAnswer, workflowLibrary } from "./lessons";
 
 type LessonInput = Omit<Lesson, "free"> & { free?: boolean };
-type CourseInput = Omit<Course, "lessons"> & { lessons: LessonInput[] };
+type CourseInput = Omit<Course, "lessons" | "skills" | "audience"> & { lessons: LessonInput[]; skills?: string[]; audience?: string };
 
 const creditBrief: LessonBody = {
   summary: "You will leave with a credit brief template and a verification checklist.",
@@ -140,6 +140,8 @@ const foundations: CourseInput = {
   price: "[PRICE]",
   status: "available",
   roles: ["all"],
+  audience: "Anyone at a community bank or credit union who writes, summarizes or reviews documents. No technical background is needed.",
+  skills: ["Classifying data before using AI", "Prompt writing", "Summarizing long documents", "Verifying AI output", "Customer and member letters", "Meeting notes to actions", "Procedure writing", "Spreadsheet analysis", "Documenting AI use", "Building a workflow library"],
   lessons: [
     { slug: "safe-inputs", title: "Decide what is safe to put into an AI tool", minutes: 9, module: "Start safely", cover: "Safe inputs", tool: "safe-inputs-card", free: true, body: safeInputs },
     { slug: "first-draft-prompt", title: "Write a prompt that gets a usable first draft", minutes: 11, module: "Start safely", cover: "First prompt", tool: "four-part-prompt", body: firstDraft },
@@ -165,6 +167,8 @@ const firstHour: CourseInput = {
   price: "Free",
   status: "available",
   roles: ["all"],
+  audience: "Bank and credit union staff who have not used AI at work yet, or have only tried it.",
+  skills: ["Classifying data before using AI", "Prompt writing", "Verifying AI output", "Building a workflow library"],
   lessons: [
     { slug: "what-is-safe", title: "Decide what is safe to put into an AI tool", minutes: 9, module: "Your first hour", cover: "Safe inputs", tool: "starter-classification", free: true, body: safeInputs },
     { slug: "first-prompt", title: "Write a prompt that gets a usable first draft", minutes: 11, module: "Your first hour", cover: "First prompt", tool: "starter-prompt", free: true, body: firstDraft },

@@ -49,7 +49,7 @@ test("a finished course issues one certificate that anyone can verify", async ({
   await visitor.goto(`/verify/${certId.toLowerCase()}`);
   await expect(visitor.getByRole("heading", { name: "This certificate is real." })).toBeVisible();
   await expect(visitor.getByText("Dana Finisher")).toBeVisible();
-  await expect(visitor.getByText("Your First Hour with AI at the Bank")).toBeVisible();
+  await expect(visitor.getByRole("main").getByText("Your First Hour with AI at the Bank")).toBeVisible();
   await visitor.goto("/verify/AIBI-0000-0000-0000");
   await expect(visitor.getByRole("heading", { name: "No certificate has this ID." })).toBeVisible();
 
@@ -70,7 +70,7 @@ test("the hub shows the next lesson, progress, and which lesson unlocks each loc
   await expect(page.getByText("1 of 4 lessons")).toBeVisible();
   // Earned tool is a link; locked tools name the lesson that unlocks them and are not links.
   await expect(page.getByRole("link", { name: /Data classification desk card/ })).toBeVisible();
-  const locked = page.getByRole("main").locator("div.flex.flex-col.gap-3\\.5").filter({ hasText: "Lesson 2" });
-  await expect(locked.first()).toBeVisible();
-  await expect(locked.first().getByRole("link")).toHaveCount(0);
+  const locked = page.getByRole("main").getByText("Unlocks in lesson 2");
+  await expect(locked).toBeVisible();
+  await expect(page.getByRole("link", { name: /Your first useful prompt/ })).toHaveCount(0);
 });

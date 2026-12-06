@@ -10,7 +10,7 @@ export function DocumentViewer({ sample }: { sample: Sample }) {
   const [index, setIndex] = useState(Math.min(1, sample.pages.length - 1));
   const page = sample.pages[index];
   return (
-    <section aria-label="Sample document" className="overflow-hidden rounded-[24px] bg-surf">
+    <section aria-label="Sample document" className="overflow-hidden rounded-xl bg-surf">
       <div className="flex flex-wrap items-center gap-x-4 gap-y-2.5 px-5 py-4">
         <Icon name="doc" size={18} className="text-acc" />
         <span className="text-sm font-bold">{sample.title}</span>

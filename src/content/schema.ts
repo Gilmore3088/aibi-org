@@ -13,6 +13,8 @@ export const registerEntry = z.object({
   // null means not yet checked against the agency's own page
   lastReviewed: z.string().nullable(),
   note: z.string().default(""),
+  // A short name for lists where the full title is too long.
+  short: z.string().default(""),
 });
 
 export const rubricCriterion = z.object({
@@ -85,6 +87,10 @@ export const course = z.object({
   price: z.string(),
   status: z.enum(["available", "soon"]),
   roles: z.array(z.string()),
+  // Short skill names shown as chips on the course page.
+  skills: z.array(z.string()).default([]),
+  // Who the course is for, in one sentence.
+  audience: z.string().default(""),
   lessons: z.array(lesson),
 });
 

@@ -20,7 +20,7 @@ async function Body({ params }: { params: Promise<{ course: string; lesson: stri
           <StepTracker base={ctx.base} current={4} reach={reachOf(ctx.learner, ctx.course.slug, ctx.lesson.slug)} />
           <Rubric rubric={body.practice.rubric} />
           <DocumentViewer sample={body.practice.sample} />
-          {reachOf(ctx.learner, ctx.course.slug, ctx.lesson.slug) === 5 ? <NextBar text="your tool and the time it saves." label="Go to your takeaway" href={`${ctx.base}/takeaway`} backHref={ctx.base} /> : <p className="rounded-[24px] bg-surf px-6 py-4 text-sm"><span className="font-bold">Next: </span>pass the practice in the coach panel to unlock your tool.</p>}
+          {reachOf(ctx.learner, ctx.course.slug, ctx.lesson.slug) === 5 ? <NextBar text="your tool and the time it saves." label="Go to your takeaway" href={`${ctx.base}/takeaway`} backHref={ctx.base} /> : <p className="rounded-xl bg-surf px-6 py-4 text-sm"><span className="font-bold">Next: </span>pass the practice in the coach panel to unlock your tool.</p>}
         </>
       )}
     </LessonShell>

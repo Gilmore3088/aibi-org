@@ -48,7 +48,7 @@ export function CoachSheet({ children }: { children: ReactNode }) {
         aria-modal={modal ? true : undefined}
         aria-label={modal ? "Practice coach" : undefined}
         inert={small && !open}
-        className={`fixed inset-x-0 bottom-0 z-40 flex max-h-[88dvh] flex-col overflow-y-auto rounded-t-[24px] bg-white shadow-[0_-12px_40px_rgb(0_0_0/0.18)] lg:contents ${open ? "" : "max-lg:translate-y-full max-lg:invisible"}`}
+        className={`fixed inset-x-0 bottom-0 z-40 flex max-h-[88dvh] flex-col overflow-y-auto rounded-t-2xl bg-white shadow-[0_-12px_40px_rgb(0_0_0/0.18)] lg:contents ${open ? "" : "max-lg:translate-y-full max-lg:invisible"}`}
       >
         <div className="sticky top-0 z-10 flex justify-end bg-white px-3 pt-2 lg:hidden">
           <Button variant="secondary" className="min-h-11 px-4 text-sm" onClick={() => setOpen(false)}><Icon name="x" size={14} />Close</Button>

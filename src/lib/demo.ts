@@ -3,9 +3,9 @@
  * read this fixed state. Numbers here are sample data, not real results.
  */
 export const demo = {
-  firstName: "[FIRST NAME]",
-  fullName: "[LEARNER NAME]",
-  initials: "AB",
+  firstName: "Alex",
+  fullName: "Alex Sample",
+  initials: "AS",
   currentCourse: "ai-foundations-for-bankers",
   currentLesson: "summarize-and-verify",
   completed: {

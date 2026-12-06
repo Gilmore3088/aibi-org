@@ -19,6 +19,15 @@
   --color-rust: #a8401c;
   --color-rust-deep: #8a3214;
   --color-rust-tint: #fbece6;
+  /* Deep panels behind covers. White text on each passes 4.5:1. */
+  --color-deep-forest: #0f3d33;
+  --color-deep-navy: #1b2f52;
+  --color-deep-plum: #40264f;
+  --color-deep-slate: #2b3440;
+  --color-deep-umber: #57301c;
+  --color-deep-teal: #0e3f4a;
+  /* Soft band behind page headers. */
+  --color-band: #f2f6f4;
   --color-field-blue: #e9f0f8;
   --color-field-green: #e6f2ee;
   --color-field-rose: #f8ebe8;

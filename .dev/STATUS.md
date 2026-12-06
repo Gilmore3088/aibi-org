@@ -1,10 +1,10 @@
 # Project Status
 
 ## Active Package
-- **Package:** BP-16 Integration Test (with BP-14 also open)
-- **Branch:** bp-16-integration-test
-- **Status:** in_progress, blocked on the owner
-- **Progress:** 6/7 tasks
+- **Package:** BP-20 Experience Redesign (BP-14 and BP-16 also open, blocked on the owner)
+- **Branch:** bp-20-experience-redesign
+- **Status:** in_progress, waiting for the owner's review of the preview
+- **Progress:** 7/9 tasks
 - **Mode:** narrator
 
 ## Last Session
@@ -34,6 +34,7 @@
 | BP-14 | Launch Content | in_progress | 10/11 tasks (blocked on owner) |
 | BP-15 | Phone and Accessibility Pass | review | 7/7 tasks |
 | BP-16 | Integration Test | in_progress | 6/7 tasks (blocked on owner) |
+| BP-20 | Experience Redesign | in_progress | 7/9 tasks |
 | BP-17 | Role Course Library (post-MVP) | not_started | 0/8 tasks |
 | BP-18 | Team Seats and Manager View (post-MVP) | not_started | 0/10 tasks |
 | BP-19 | Cohort Leadership Course (post-MVP) | not_started | 0/9 tasks |

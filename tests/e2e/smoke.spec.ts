@@ -5,7 +5,7 @@ const LESSON = "/learn/ai-foundations-for-bankers/summarize-and-verify";
 
 test("home page loads in demo mode with no environment variables", async ({ page }) => {
   await page.goto("/");
-  await expect(page.getByRole("heading", { level: 1 })).toContainText("AI skills for the work bankers do every day");
+  await expect(page.getByRole("heading", { level: 1 })).toContainText("Practical AI skills for banking work");
   await expect(page.getByText("Demo build.")).toBeVisible();
 });
 

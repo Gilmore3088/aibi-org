@@ -31,7 +31,7 @@ async function Body({ params }: { params: Promise<{ course: string }> }) {
       <main className="wrap flex flex-col items-center gap-12 pt-14">
         <section className="flex flex-col items-center gap-5 text-center">
           <span className={`flex size-14 items-center justify-center rounded-full text-white ${earned ? "bg-acc" : "bg-mute"}`}><Icon name={earned ? "award" : "lock"} size={26} /></span>
-          <h1 className="max-w-[720px] text-balance text-[36px] font-semibold leading-[1.05] tracking-[-0.04em] md:text-[52px]">{earned ? "Course complete." : "Not earned yet."}</h1>
+          <h1 className="max-w-[720px] text-balance text-[30px] font-bold leading-[1.1] tracking-[-0.03em] md:text-[40px]">{earned ? "Course complete." : "Not earned yet."}</h1>
           <p className="text-[19px] text-mute">{earned ? course.title : `${done} of ${count} lessons done in ${course.title}.`}</p>
           {earned ? (
             <div className="flex flex-wrap justify-center gap-3">
@@ -41,7 +41,7 @@ async function Body({ params }: { params: Promise<{ course: string }> }) {
           ) : <ButtonLink href="/hub" className="min-h-[52px] px-7 text-[17px]">Keep going</ButtonLink>}
         </section>
 
-        <div className={`w-full max-w-[880px] rounded-[28px] bg-surf p-5 sm:p-12 ${earned ? "" : "grayscale"}`}>
+        <div className={`w-full max-w-[880px] rounded-2xl bg-surf p-5 sm:p-12 ${earned ? "" : "grayscale"}`}>
           <div className="flex aspect-[11/8.5] flex-col justify-between gap-4 rounded-lg bg-white px-[8%] py-[7%] shadow-sheet">
             <div className="flex items-center gap-2.5"><span aria-hidden="true" className="flex size-[26px] items-center justify-center rounded-md bg-acc text-xs font-bold text-white">Ai</span><span className="text-sm font-semibold">AI Banking Institute</span></div>
             <div className="flex flex-col gap-3">
@@ -56,7 +56,7 @@ async function Body({ params }: { params: Promise<{ course: string }> }) {
         {earned ? (
           <dl className={`grid w-full max-w-[880px] gap-4 ${stats.length === 3 ? "sm:grid-cols-3" : "sm:grid-cols-2"}`}>
             {stats.map(([v, l]) => (
-              <div key={l} className="flex flex-col-reverse items-center gap-1 rounded-[24px] bg-surf px-6 py-9 text-center">
+              <div key={l} className="flex flex-col-reverse items-center gap-1 rounded-xl bg-surf px-6 py-9 text-center">
                 <dt className="text-[15px] text-mute">{l}</dt><dd className="text-[44px] font-semibold leading-none tracking-[-0.04em]">{v}</dd>
               </div>
             ))}

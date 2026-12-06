@@ -13,5 +13,5 @@ export function LockedNotice() {
         ? "We could not start checkout. You have not been charged. Try again in a moment."
         : null;
   if (!message) return null;
-  return <p role="status" className="rounded-[20px] bg-rust-tint px-5 py-2.5 text-sm font-medium text-rust-deep">{message}</p>;
+  return <p role="status" className="rounded-xl bg-rust-tint px-5 py-2.5 text-sm font-medium text-rust-deep">{message}</p>;
 }

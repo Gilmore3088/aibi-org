@@ -32,7 +32,7 @@ export function ValueReceipt({ tool, initial, mode }: { tool: string; initial: V
   }
 
   return (
-    <section aria-label="What this saves you" className="flex flex-col items-center gap-6 rounded-[24px] bg-acc-tint px-6 py-10 text-center text-acc-deep">
+    <section aria-label="What this saves you" className="flex flex-col items-center gap-6 rounded-xl bg-acc-tint px-6 py-10 text-center text-acc-deep">
       <div className="flex flex-col items-center gap-1" aria-live="polite">
         <span className="text-[64px] font-semibold leading-none tracking-[-0.05em] tabular-nums md:text-[80px]">{formatHours(hoursSavedPerMonth(values))}</span>
         <span className="text-[17px] font-medium">hours saved each month</span>

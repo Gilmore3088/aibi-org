@@ -22,7 +22,7 @@ export function TopBar({ learner }: { learner?: Learner }) {
     <header className="border-b border-line bg-white">
       <div className="flex flex-wrap items-center gap-x-7 gap-y-3 px-5 py-3 md:px-7">
         <Logo />
-        <form action="/search" role="search" className="flex h-12 min-w-0 max-w-[520px] flex-[1_1_240px] items-center gap-2.5 rounded-full border border-line bg-surf px-4">
+        <form action="/search" role="search" className="flex h-12 min-w-0 max-w-[520px] flex-[1_1_240px] items-center gap-2.5 rounded-lg border border-rule bg-white px-4">
           <Icon name="search" size={17} className="text-mute" />
           <label htmlFor={searchId} className="sr-only">Search lessons, tools and playbooks</label>
           <input id={searchId} name="q" type="search" placeholder="Search lessons, tools and playbooks" className="h-full min-w-0 flex-1 bg-transparent text-sm outline-none placeholder:text-mute" />

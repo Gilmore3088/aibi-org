@@ -18,7 +18,7 @@ export function VideoPlayer({ body, source, title }: { body: LessonBody; source:
     return <MuxVideo playbackId={source.playbackId} token={source.kind === "signed" ? source.token : undefined} title={title} />;
   }
   return (
-    <div className="relative aspect-video overflow-hidden rounded-[24px] bg-surf">
+    <div className="relative aspect-video overflow-hidden rounded-xl bg-surf">
       <div aria-hidden="true" className="absolute inset-x-[9%] top-[12%] rounded-2xl bg-white px-[5%] py-[4%] shadow-[0_16px_48px_rgb(0_0_0/0.10)]">
         <div className="line-clamp-4 font-mono text-[12px] leading-relaxed md:text-[15px]">{highlight(body.right.prompt, body.right.highlights)}</div>
       </div>
@@ -33,7 +33,7 @@ export function VideoPlayer({ body, source, title }: { body: LessonBody; source:
 export function Transcript({ lesson, open }: { lesson: Lesson; open: boolean }) {
   const recorded = lesson.body.video.transcript;
   return (
-    <details open={open} className="group rounded-[24px] bg-surf px-6 py-1">
+    <details open={open} className="group rounded-xl bg-surf px-6 py-1">
       <summary className="flex min-h-14 cursor-pointer list-none items-center justify-between gap-3 text-[15px] font-semibold [&::-webkit-details-marker]:hidden">
         {recorded.length > 0 ? "Transcript" : "Read this lesson"}
         <Icon name="back" size={16} className="-rotate-90 text-mute transition-transform group-open:rotate-90" />
@@ -56,7 +56,7 @@ export function Transcript({ lesson, open }: { lesson: Lesson; open: boolean }) 
 
 function Panel({ tone, label, prompt, points }: { tone: "acc" | "rust"; label: string; prompt: React.ReactNode; points: string[] }) {
   return (
-    <div className="flex flex-col gap-4 rounded-[24px] bg-surf p-6">
+    <div className="flex flex-col gap-4 rounded-xl bg-surf p-6">
       <div><Tag tone={tone}>{label}</Tag></div>
       <div className="rounded-2xl bg-white px-4 py-3.5 font-mono text-[13.5px] leading-relaxed">{prompt}</div>
       <ul className="flex flex-col gap-2">

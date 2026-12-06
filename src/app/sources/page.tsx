@@ -14,12 +14,12 @@ export default async function SourcesPage() {
       <main className="wrap flex flex-col items-center gap-12 pt-14">
         <div className="flex flex-col items-center gap-4 text-center">
           <Icon name="book" size={28} className="text-acc" />
-          <h1 className="max-w-[720px] text-balance text-[36px] font-semibold leading-[1.05] tracking-[-0.04em] md:text-[52px]">The guidance behind the lessons.</h1>
+          <h1 className="max-w-[720px] text-balance text-[30px] font-bold leading-[1.1] tracking-[-0.03em] md:text-[40px]">The guidance behind the lessons.</h1>
           <p className="max-w-[520px] text-[17px] text-mute">Educational material. Not legal or compliance advice.</p>
         </div>
         <ul className="grid w-full max-w-[880px] gap-4 sm:grid-cols-2">
           {register.map((r) => (
-            <li key={r.id} className="flex flex-col gap-4 rounded-[24px] bg-surf p-7">
+            <li key={r.id} className="flex flex-col gap-4 rounded-xl bg-surf p-7">
               <div className="flex flex-wrap gap-2"><Tag tone={r.status === "proposed" ? "rust" : "acc"}><span className="capitalize">{r.status}</span></Tag>{reviewIsDue(r, today) ? <Tag tone="rust">Review due</Tag> : null}</div>
               <h2 className="text-[19px] font-semibold leading-snug tracking-[-0.015em]">{r.url ? <a href={r.url} className="text-ink no-underline hover:text-acc">{r.title}</a> : r.title}</h2>
               <p className="text-[15px] text-body">{r.issuer} · {r.issued}</p>

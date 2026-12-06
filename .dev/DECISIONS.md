@@ -119,3 +119,12 @@
 - **Rationale:** Fewer failed sign-ins.
 - **Alternatives:** Default template only.
 - **Revisit when:** N/A
+
+## D-014: Marketplace-grade look replaces the minimal look on public pages
+- **Date:** 2026-11-22
+- **Package:** BP-20
+- **Context:** After D-011 the owner saw the deployed preview and said it still looked beginner, pointing to Coursera, Skillshare and Udemy, and asking for an experience that conveys expertise and value while staying quick to use.
+- **Decision:** Keep the white surfaces and single green accent. Change: covers show real lesson and tool content on deep-colored panels instead of drawings; buttons, fields and cards are squared (8 to 12px radii) with hairline borders; headlines come down to product size and are left-aligned on content pages; the course and home pages follow course-marketplace anatomy and show the substance (outcomes, syllabus with summaries, tools, named sources, FAQ).
+- **Rationale:** Expertise is shown by specifics. The earlier pages hid what a course contains behind short slogans and placeholder art.
+- **Alternatives:** Add invented social proof (rejected: nothing on the site is fabricated); wait for photography.
+- **Revisit when:** The owner has reviewed the preview; and when an instructor profile, photography or learner feedback exist.

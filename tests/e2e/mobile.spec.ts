@@ -70,6 +70,6 @@ test.describe("at phone width", () => {
     await expect(page.getByRole("main").getByRole("listitem").first()).toBeVisible();
     await page.goto("/courses/ai-foundations-for-bankers");
     await expect(page.getByRole("link", { name: /Buy for/ })).toBeVisible();
-    await expect(page.locator("ol li")).toHaveCount(10);
+    await expect(page.locator("details ol > li")).toHaveCount(10);
   });
 });

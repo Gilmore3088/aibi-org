@@ -4,7 +4,8 @@ import { join } from "@/app/actions/account";
 import { CheckoutSteps } from "@/components/Checkout";
 import { ChoiceChips } from "@/components/Interactive";
 import { MiniHeader } from "@/components/TopBar";
-import { Button, Icon, Thumb } from "@/components/ui";
+import { CourseCover } from "@/components/Cover";
+import { Button, Icon } from "@/components/ui";
 import { getCourse } from "@/lib/content";
 import { redirect } from "next/navigation";
 import { getLearner, isFree } from "@/lib/learner";
@@ -31,22 +32,22 @@ async function Body({ searchParams }: { searchParams: Promise<{ course?: string;
   return (
     <>
       {course ? <CheckoutSteps current={1} /> : null}
-      <h1 className="text-center text-[36px] font-semibold leading-[1.05] tracking-[-0.04em] md:text-[48px]">Create your account</h1>
+      <h1 className="text-center text-[30px] font-bold leading-[1.1] tracking-[-0.03em] md:text-[38px]">Create your account</h1>
       <div className="flex w-full max-w-[480px] flex-col gap-8">
         {course ? (
-          <aside aria-label="Order summary" className="flex items-center gap-4 rounded-[20px] bg-surf p-3 pr-5">
-            <div className="w-24 shrink-0"><Thumb art="course" /></div>
+          <aside aria-label="Order summary" className="flex items-center gap-4 rounded-xl bg-surf p-3 pr-5">
+            <div className="w-28 shrink-0"><CourseCover course={course} /></div>
             <div className="flex min-w-0 flex-1 flex-col gap-0.5"><span className="text-[15px] font-semibold leading-tight">{course.title}</span><span className="text-[13px] text-mute">{course.lessons.length} lessons · one payment</span></div>
             <span className="text-[22px] font-semibold tracking-[-0.02em]">{course.price}</span>
           </aside>
         ) : null}
         <form action={join} className="flex flex-col gap-5">
           <input type="hidden" name="course" value={course?.slug ?? ""} />
-          {error ? <p role="alert" className="rounded-[14px] bg-rust-tint px-4 py-3 text-sm font-medium text-rust-deep">{ERRORS[error] ?? ERRORS.send}</p> : null}
+          {error ? <p role="alert" className="rounded-lg bg-rust-tint px-4 py-3 text-sm font-medium text-rust-deep">{ERRORS[error] ?? ERRORS.send}</p> : null}
           {FIELDS.map((f) => (
             <div key={f.id} className="flex flex-col gap-2">
               <label htmlFor={`join-${f.id}`} className="text-sm font-medium">{f.label}</label>
-              <input id={`join-${f.id}`} name={f.id} type={f.type} required maxLength={f.max} autoComplete={f.auto} className="h-[52px] rounded-[14px] border border-soft bg-white px-4 text-[17px]" />
+              <input id={`join-${f.id}`} name={f.id} type={f.type} required maxLength={f.max} autoComplete={f.auto} className="h-[52px] rounded-lg border border-soft bg-white px-4 text-[17px]" />
             </div>
           ))}
           <ChoiceChips label="Your role" options={ROLES} name="role" />

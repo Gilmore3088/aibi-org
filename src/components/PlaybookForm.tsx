@@ -27,9 +27,9 @@ export function PlaybookForm({ files }: { files: { slug: string; title: string }
 
   if (state.step === "done") {
     return (
-      <div role="status" className="flex flex-col items-center gap-2 rounded-[20px] bg-acc-tint px-6 py-4 text-sm text-acc-deep">
+      <div role="status" className="flex flex-col gap-2 rounded-xl bg-acc-tint px-5 py-4 text-sm text-acc-deep">
         <span className="font-semibold">{state.emailed ? `Sent to ${email.trim()}. Check your inbox.` : `Email is not connected in this demo, so nothing was sent to ${email.trim()}. Download the files here:`}</span>
-        <span className="flex flex-wrap justify-center gap-x-5 gap-y-1">
+        <span className="flex flex-wrap gap-x-5 gap-y-1">
           {files.map((f) => <a key={f.slug} href={`/downloads/playbooks/${f.slug}.pdf`} download className="font-semibold text-acc-deep underline">{f.title}</a>)}
         </span>
       </div>
@@ -37,10 +37,10 @@ export function PlaybookForm({ files }: { files: { slug: string; title: string }
   }
   const error = state.step === "error" ? state.message : null;
   return (
-    <form noValidate className="flex flex-wrap items-end justify-center gap-2.5" onSubmit={(e) => { e.preventDefault(); void submit(); }}>
+    <form noValidate className="flex flex-wrap items-end gap-2.5" onSubmit={(e) => { e.preventDefault(); void submit(); }}>
       <div className="flex min-w-0 max-w-[360px] flex-[1_1_260px] flex-col gap-1.5 text-left">
         <label htmlFor={`${id}-email`} className="text-[13px] font-medium">Work email</label>
-        <input id={`${id}-email`} type="email" autoComplete="email" value={email} onChange={(e) => setEmail(e.target.value)} aria-invalid={Boolean(error)} aria-describedby={`${id}-help`} className="h-12 rounded-full border border-soft bg-white px-5 text-[15px]" />
+        <input id={`${id}-email`} type="email" autoComplete="email" value={email} onChange={(e) => setEmail(e.target.value)} aria-invalid={Boolean(error)} aria-describedby={`${id}-help`} className="h-12 rounded-lg border border-rule bg-white px-4 text-[15px]" />
       </div>
       {/* Hidden from people; automated form-fillers complete it and are ignored. */}
       <div aria-hidden="true" className="absolute -left-[9999px]"><label>Company<input tabIndex={-1} autoComplete="off" value={company} onChange={(e) => setCompany(e.target.value)} /></label></div>

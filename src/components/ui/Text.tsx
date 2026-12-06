@@ -28,7 +28,7 @@ export function SectionHead({ title, sub, action }: { title: string; sub?: strin
   return (
     <div className="flex flex-wrap items-end justify-between gap-x-6 gap-y-2">
       <div className="flex flex-col gap-1.5">
-        <h2 className="text-[28px] font-semibold tracking-[-0.03em] md:text-[32px]">{title}</h2>
+        <h2 className="text-[24px] font-bold tracking-[-0.02em] md:text-[26px]">{title}</h2>
         {sub ? <p className="text-[17px] text-mute">{sub}</p> : null}
       </div>
       {action}

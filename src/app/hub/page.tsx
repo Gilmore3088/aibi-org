@@ -3,7 +3,8 @@ import { Suspense } from "react";
 import { ToolCard } from "@/components/Cards";
 import { Loading } from "@/components/Loading";
 import { Footer, TopBar } from "@/components/TopBar";
-import { artFor, ButtonLink, Icon, ProgressBar, SectionHead, Thumb } from "@/components/ui";
+import { LessonCover } from "@/components/Cover";
+import { ButtonLink, Icon, ProgressBar, SectionHead } from "@/components/ui";
 import { getTool, lessonHref } from "@/lib/content";
 import { completedCount, earnedToolSlugs, hasFinished, isComplete, myCourses, nextLesson, requireLearner, toolSource, totalHoursSaved } from "@/lib/learner";
 import { formatHours } from "@/lib/value";
@@ -20,12 +21,12 @@ async function Hub() {
     <>
       <TopBar learner={learner} />
       <main className="wrap flex flex-col gap-16 pt-12">
-        <h1 className="text-[36px] font-semibold tracking-[-0.035em] md:text-[48px]">{learner.firstName ? `Welcome back, ${learner.firstName}` : "Welcome back"}</h1>
+        <h1 className="text-[28px] font-bold tracking-[-0.03em] md:text-[34px]">{learner.firstName ? `Welcome back, ${learner.firstName}` : "Welcome back"}</h1>
 
         <div className="grid gap-5 lg:grid-cols-3">
           {current ? (
-            <section aria-label="Continue learning" className="flex flex-col gap-6 rounded-[28px] bg-surf p-6 sm:flex-row sm:items-center lg:col-span-2">
-              <div className="w-full sm:max-w-[300px]"><Thumb art={artFor(getTool(current.lesson.tool)?.kind ?? "")} duration={`${current.lesson.minutes} min`} /></div>
+            <section aria-label="Continue learning" className="flex flex-col gap-6 rounded-2xl bg-surf p-6 sm:flex-row sm:items-center lg:col-span-2">
+              <div className="w-full sm:max-w-[300px]"><LessonCover lesson={current.lesson} n={current.index + 1} /></div>
               <div className="flex min-w-0 flex-1 flex-col gap-4">
                 <div className="text-[13px] font-medium text-mute">Lesson {current.index + 1} of {current.course.lessons.length}</div>
                 <div className="text-[24px] font-semibold leading-[1.15] tracking-[-0.025em]">{current.lesson.title}</div>
@@ -34,12 +35,12 @@ async function Hub() {
               </div>
             </section>
           ) : (
-            <section aria-label="Continue learning" className="flex flex-col items-start justify-center gap-4 rounded-[28px] bg-surf p-8 lg:col-span-2">
+            <section aria-label="Continue learning" className="flex flex-col items-start justify-center gap-4 rounded-2xl bg-surf p-8 lg:col-span-2">
               <div className="text-[24px] font-semibold tracking-[-0.025em]">You have finished every lesson.</div>
               <ButtonLink href="/#courses">Browse courses</ButtonLink>
             </section>
           )}
-          <section aria-label="Your time saved" className="flex flex-col justify-center gap-1 rounded-[28px] bg-acc-tint p-8 text-acc-deep">
+          <section aria-label="Your time saved" className="flex flex-col justify-center gap-1 rounded-2xl bg-acc-tint p-8 text-acc-deep">
             <span className="text-[72px] font-semibold leading-none tracking-[-0.05em] tabular-nums">{formatHours(hours)}</span>
             <span className="text-[17px] font-medium">hours saved each month</span>
             <span className="pt-2 text-xs">{learner.mode === "demo" ? "Sample numbers" : "From the numbers you entered"}</span>
@@ -48,7 +49,7 @@ async function Hub() {
 
         <section className="flex flex-col gap-8">
           <SectionHead title="My toolkit" sub={`${earned.length} earned`} />
-          <div className="grid gap-x-6 gap-y-10 sm:grid-cols-2 lg:grid-cols-4">
+          <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
             {earned.map((s) => <ToolCard key={s} tool={getTool(s)!} source={toolSource(s)} earned />)}
             {current ? upcoming.map((l) => <ToolCard key={l.slug} tool={getTool(l.tool)!} source={`Lesson ${current.course.lessons.indexOf(l) + 1}`} earned={false} />) : null}
           </div>
@@ -60,7 +61,7 @@ async function Hub() {
             {enrolled.map((c) => {
               const n = completedCount(learner, c);
               return (
-                <div key={c.slug} className="flex flex-wrap items-center gap-4 rounded-[20px] bg-surf px-6 py-5">
+                <div key={c.slug} className="flex flex-wrap items-center gap-4 rounded-xl bg-surf px-6 py-5">
                   <div className="flex min-w-0 flex-[1_1_260px] flex-col gap-1"><span className="text-[17px] font-semibold tracking-[-0.015em]">{c.title}</span><span className="text-sm text-mute">{n} of {c.lessons.length} lessons</span></div>
                   {hasFinished(learner, c) ? (
                     <ButtonLink href={`/certificate/${c.slug}`} variant="secondary" className="min-h-11 bg-white text-sm"><Icon name="award" size={16} />Certificate</ButtonLink>

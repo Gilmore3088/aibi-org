@@ -1,11 +1,11 @@
 import Link from "next/link";
 import type { ComponentProps } from "react";
 
-const BASE = "inline-flex min-h-12 items-center justify-center gap-2 rounded-full px-6 text-[15px] font-semibold no-underline cursor-pointer transition-colors";
+const BASE = "inline-flex min-h-12 items-center justify-center gap-2 rounded-lg px-6 text-[15px] font-semibold no-underline cursor-pointer transition-colors";
 const VARIANTS = {
   primary: "bg-acc text-white hover:bg-acc-deep",
   dark: "bg-ink text-white hover:bg-body",
-  secondary: "bg-surf text-ink hover:bg-line",
+  secondary: "bg-white text-ink ring-1 ring-inset ring-rule hover:bg-surf",
 } as const;
 type Variant = keyof typeof VARIANTS;
 

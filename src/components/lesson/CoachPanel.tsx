@@ -14,7 +14,7 @@ type Message =
 function Results({ results }: { results: CriterionResult[] }) {
   const passed = results.every((r) => r.met);
   return (
-    <div className={`flex flex-col gap-3 rounded-[20px] p-4 ${passed ? "bg-acc-tint" : "bg-surf"}`}>
+    <div className={`flex flex-col gap-3 rounded-xl p-4 ${passed ? "bg-acc-tint" : "bg-surf"}`}>
       {passed ? (
         <div className="flex items-center gap-2.5 text-[15px] font-bold text-acc-deep">
           <span className="flex size-6 items-center justify-center rounded-full bg-acc text-white"><Icon name="check" size={14} /></span>
@@ -98,7 +98,7 @@ export function CoachPanel({ body, mode, course, lesson, takeawayHref, practiceH
       </div>
 
       <div className="flex flex-col gap-[18px] p-5" aria-live="polite">
-        <div className="flex flex-col gap-3 rounded-[20px] bg-surf p-4">
+        <div className="flex flex-col gap-3 rounded-xl bg-surf p-4">
           <div className="text-sm font-bold">{mode === "practice" ? "Your turn" : mode === "ask" ? "Coming up: practice" : "What you practiced"}</div>
           {mode === "review" ? (
             <ul className="flex flex-col gap-2">{body.practice.rubric.map((c) => <li key={c.id} className="flex items-center gap-2 text-sm"><Icon name="check" size={14} className="text-acc" />{c.title}</li>)}</ul>
@@ -149,7 +149,7 @@ export function CoachPanel({ body, mode, course, lesson, takeawayHref, practiceH
       </div>
 
       <form className="mt-auto flex flex-col gap-2 border-t border-line px-5 pb-5 pt-4" onSubmit={(e) => { e.preventDefault(); send(draft); }}>
-        <div className="flex items-end gap-2.5 rounded-[20px] bg-surf py-2.5 pl-4 pr-2.5 ring-1 ring-transparent focus-within:ring-acc">
+        <div className="flex items-end gap-2.5 rounded-xl bg-surf py-2.5 pl-4 pr-2.5 ring-1 ring-transparent focus-within:ring-acc">
           <label htmlFor={inputId} className="sr-only">{mode === "practice" ? "Your request" : "Ask the coach a question"}</label>
           <textarea id={inputId} rows={mode === "practice" ? 4 : 2} value={draft} onChange={(e) => setDraft(e.target.value)} placeholder={mode === "practice" ? "Write your request" : "Ask the coach a question"} className="min-h-11 min-w-0 flex-1 resize-none bg-transparent text-sm leading-normal outline-none placeholder:text-mute" />
           <button type="submit" aria-label="Send to coach" disabled={pending} className="flex size-11 shrink-0 cursor-pointer items-center justify-center rounded-full bg-acc text-white hover:bg-acc-deep disabled:opacity-50"><Icon name="arrow" size={18} /></button>
